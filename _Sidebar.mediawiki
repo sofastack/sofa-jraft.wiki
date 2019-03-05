@@ -9,6 +9,7 @@
 * [[版本发行日志 | 版本发行日志]]
 * [[Benchmark 数据 | Benchmark 数据]]
 * [[用户案例 | 用户案例]]
+* [[如何参与 SOFAJRAFT 代码贡献 | 如何参与 SOFAJRAFT 代码贡献]]
 * '''扩展资料'''
 ** [[Raft 算法解读 | Raft 算法解读]]
 ** [[分布式一致性: Raft 与 JRaft | 分布式一致性: Raft 与 JRaft]]
