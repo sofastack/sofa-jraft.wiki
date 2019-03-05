@@ -1,3 +1,5 @@
 '''Contents'''
 * [[Home | Jraft wiki]]
 * [[Code-design | Code design]]
+* '''User guide''' 
+** [[Jraft-user-guide | Jraft user guide]]
