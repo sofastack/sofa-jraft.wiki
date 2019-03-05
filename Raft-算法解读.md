@@ -1,5 +1,3 @@
-# Raft 算法解读
-
 ### Raft 新特性
 
 <div class="bi-table">
