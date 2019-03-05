@@ -1,2 +1,3 @@
 '''Contents'''
 * [[Home | Jraft Wiki]]
+* [[Code-design | Code Design]]
