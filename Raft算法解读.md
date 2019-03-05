@@ -41,7 +41,7 @@
 
 
 ### 复制状态机
-#### ![image.png | left | 321x179](https://cdn.nlark.com/lark/0/2018/png/11125/1537933016961-0537c4f8-f85d-402f-8855-dd8df72ecc5a.png "")
+#### ![image.png | left | 321x179](https://gw.alipayobjects.com/mdn/rms_da499f/afts/img/A*OiwGTZnO2uMAAAAAAAAAAABjARQnAQ "")
 
 
 #### 1. 复制状态机通过日志实现
