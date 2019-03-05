@@ -5,3 +5,4 @@
 ** [[JRaft 用户指南 | JRaft 用户指南]]
 ** [[JRaft RheaKV 用户指南 | JRaft RheaKV 用户指南]]
 ** [[Counter 例子详解 | Counter 例子详解]]
+* [[Maven 依赖说明 | Maven 依赖说明]]
