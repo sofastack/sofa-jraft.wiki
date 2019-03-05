@@ -361,7 +361,7 @@ public void readFromQuorum(String key, AsyncContext asyncContext) {
 - [https://raft.github.io/](https://raft.github.io/)
 - [https://raft.github.io/slides/raftuserstudy2013.pdf](https://raft.github.io/slides/raftuserstudy2013.pdf)
 - [Paxos/Raft：分布式一致性算法原理剖析及其在实战中的应用](https://github.com/hedengcheng/tech/tree/master/distributed)
-- [braft文档]- (https://github.com/brpc/braft/blob/master/docs/cn/raft_protocol.md)
+- [braft文档](https://github.com/brpc/braft/blob/master/docs/cn/raft_protocol.md)
 - [https://pingcap.com/blog-cn/linearizability-and-raft/](https://pingcap.com/blog-cn/linearizability-and-raft/)
 - [https://aphyr.com/posts/313-strong-consistency-models](https://aphyr.com/posts/313-strong-consistency-models)
 - [https://zhuanlan.zhihu.com/p/51063866](https://zhuanlan.zhihu.com/p/51063866)
