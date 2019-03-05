@@ -1,5 +1,5 @@
 '''Contents'''
-* [[Home | Jraft wiki]]
-* [[Code-design | Code design]]
-* '''User guide''' 
-** [[Jraft-user-guide | Jraft user guide]]
+* [[Home | 介绍]]
+* [[Code-design | 核心引擎设计]]
+* '''用户指南''' 
+** [[Jraft-user-guide | JRaft 用户指南]]
