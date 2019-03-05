@@ -194,7 +194,7 @@ __接收日志的follower需要实现的__
 
 
 
-![image.png | left | 352x137](https://cdn.nlark.com/lark/0/2018/png/11125/1537949187859-c7d4cf66-92a3-4621-a0be-67d407aa5145.png "")
+![image.png | left | 352x137](https://gw.alipayobjects.com/mdn/rms_da499f/afts/img/A*eTJ3SZlSpsIAAAAAAAAAAABjARQnAQ "")
 
 
 * Follower: 都是被动的, 不会发送任何请求, 只是响应来自leader和candidate的请求
@@ -205,7 +205,7 @@ __接收日志的follower需要实现的__
 
 
 
-![image.png | left | 327x119](https://cdn.nlark.com/lark/0/2018/png/11125/1537949643113-fa83e7b6-f7e4-4b13-adb8-dd55bce93fbc.png "")
+![image.png | left | 327x119](https://gw.alipayobjects.com/mdn/rms_da499f/afts/img/A*iKWRRabaMNEAAAAAAAAAAABjARQnAQ "")
 
 
 时间被划分为一个个任期(term), 每一个任期的开始都是leader选举, 在成功选举之后, 一个leader会在任期内管理整个集群, 如果选举失败, 该任期就会因为没有leader而结束, 这个转变会在不同的时间的不同的服务器上被观察到
@@ -226,7 +226,7 @@ __接收日志的follower需要实现的__
 
 
 
-![image.png | left | 318x233](https://cdn.nlark.com/lark/0/2018/png/11125/1537951011152-ba241634-798c-423f-a26c-dd099d2aa8fa.png "")
+![image.png | left | 318x233](https://gw.alipayobjects.com/mdn/rms_da499f/afts/img/A*Bn5lR6TAWEwAAAAAAAAAAABjARQnAQ "")
 
 
 一旦选出了leader, 它就开始接收客户端请求, 每个客户端请求都包含一条需要被复制状态机(replicated state machine)执行的命令. leader把这条命令作为新的日志条目追加到自己的日志末尾, 然后并行向其他机器发送AppendEntries RPC请求要求复制日志, 当半数以上机器复制成功后leader将当前条目应用到它的状态机并向客户端回复执行结果, 如果某个follower崩溃或者网络问题丢包, leader会无限重试AppendEntries RPC(甚至在它已经响应客户端以后)直到所有follower都成功复制了所有日志条目
@@ -275,14 +275,14 @@ __broadcastTime << electionTimeout << MTBF__
 
 
 
-![image.png | left | 392x232](https://cdn.nlark.com/lark/0/2018/png/11125/1538018954694-7a5d77bf-dd93-41bd-b97d-d932d77d374d.png "")
+![image.png | left | 392x232](https://gw.alipayobjects.com/mdn/rms_da499f/afts/img/A*YFTGRbfg8XIAAAAAAAAAAABjARQnAQ "")
 
 
 __两阶段效果图__
 
 
 
-![image.png | left | 354x165](https://cdn.nlark.com/lark/0/2018/png/11125/1538020636713-f127898f-1951-4df6-b508-7fcaeb9da122.png "")
+![image.png | left | 354x165](https://gw.alipayobjects.com/mdn/rms_da499f/afts/img/A*wcVDTo4CfrwAAAAAAAAAAABjARQnAQ "")
 
 
 Raft采用联合一致性的方式来解决节点变更, 先提交一个包含新老节点结合的Configuration, 当这条消息commit之后再提交一个只包含新节点的Configuration, 具体流程如下:
@@ -295,7 +295,7 @@ Raft采用联合一致性的方式来解决节点变更, 先提交一个包含�
 
 
 
-![image.png | left | 396x242](https://cdn.nlark.com/lark/0/2018/png/11125/1537978334025-22f27881-8489-43ed-8683-c57fececc2f8.png "")
+![image.png | left | 396x242](https://gw.alipayobjects.com/mdn/rms_da499f/afts/img/A*77gySo2CTewAAAAAAAAAAABjARQnAQ "")
 
 
 * 每个服务器独立的创建快照, 只包含已被提交的日志
