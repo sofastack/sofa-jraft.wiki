@@ -475,8 +475,8 @@ __RheaKV 可以划分为两种类型的请求，两种类型需要不同的 fail
 
 * __Multi-Keys-Operation (操作多个key或一个key区间)__
     1. 对于多个 key 的请求，还要先对 keys 做 split，每个 region 包含一部分数量的 keys，对于每个 region 有单独 failover 处理，此时 FailoverClosure 类只能处理表①中的作为类型，处理逻辑同 __Single-Key-Operation__
-    2. 对于表②中三个 region epoch 发生变更的错误，FailoverClosure 无法处理，因为在epoch发生变化时，很有可能是发生了 region split，对于先前定位的 region，分裂成了 2 个，此时不光需要重新从 PD 刷新region 信息，failover 还要处理请求的放大(多个 region 就会产生多个请求)，所以新增了几类__FailoverFuture __来处理这种请求放大的逻辑
-    3. 其中 __scan(startKey, endKey) __的 FailoverFuture 主要逻辑如下图, 可以看到整个流程是完全异步的
+    2. 对于表②中三个 region epoch 发生变更的错误，FailoverClosure 无法处理，因为在epoch发生变化时，很有可能是发生了 region split，对于先前定位的 region，分裂成了 2 个，此时不光需要重新从 PD 刷新region 信息，failover 还要处理请求的放大(多个 region 就会产生多个请求)，所以新增了几类 __FailoverFuture__ 来处理这种请求放大的逻辑
+    3. 其中 __scan(startKey, endKey)__ 的 FailoverFuture 主要逻辑如下图, 可以看到整个流程是完全异步的
         ```java
         @Override
         public boolean completeExceptionally(final Throwable ex) {
