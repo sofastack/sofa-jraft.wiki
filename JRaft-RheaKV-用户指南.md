@@ -214,7 +214,7 @@ DistributedLock<byte[]> getDistributedLock(final String target, final long lease
 8. 其中 `boolean tryLock(final byte[] ctx)` 包含一个 ctx 入参， 作为当前的锁请求者的用户自定义上下文数据，如果它成功获取到锁，其他线程、进程也可以看得到它的 ctx
 9. 还有一个重要的方法 `long getFencingToken()`，当成功上锁后，可以通过该接口获取当前的 fencing token， 这是一个单调递增的数字，也就是说它的值大小可以代表锁拥有者们先来后到的顺序，可以用这个 fencing token 解决下图[这个问题](http://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html)：
 
-![image.png | left | 653x237](https://intranetproxy.alipay.com/skylark/lark/0/2019/png/11125/1548825301877-c7b3c835-3ef0-4ae6-809d-fedf974f850d.png "")
+![image.png | left | 653x237](https://gw.alipayobjects.com/mdn/rms_da499f/afts/img/A*ZKq8SrSGE90AAAAAAAAAAABjARQnAQ "")
 
 上图来自 [http://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html](http://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html)
 
@@ -285,7 +285,7 @@ if (rheaKVStore.init(opts)) {
 
 
 
-![image.png | left | 747x463](https://cdn.nlark.com/lark/0/2018/png/11125/1541227756515-6911ec2c-a5fd-4e69-a8a1-4e3b2b7f19c9.png "")
+![image.png | left | 747x463](https://gw.alipayobjects.com/mdn/rms_da499f/afts/img/A*VsIgSqmCSQUAAAAAAAAAAABjARQnAQ "")
 
 
 #### RheaKVStore
@@ -322,7 +322,7 @@ RheaKV 的 raft 入口，从这里开始 raft 流程
 
 
 
-![image.png | left | 747x673](https://cdn.nlark.com/lark/0/2018/png/11125/1541321306771-4c7eb5dd-b6eb-482a-8605-0fcd1c1c2a16.png "")
+![image.png | left | 747x673](https://gw.alipayobjects.com/mdn/rms_da499f/afts/img/A*38DLRJ_YScUAAAAAAAAAAABjARQnAQ "")
 
 
 #### 概述
@@ -405,7 +405,7 @@ MetadataClient 负责从 PD 获取集群元信息以及注册元信息
 ### 客户端路由
 #### __分片逻辑：RegionRouteTable__
 
-![image.png | left | 747x210](https://intranetproxy.alipay.com/skylark/lark/0/2019/png/11125/1548827693435-ed1c34d5-1ff1-4997-8795-ae2345877dfa.png "")
+![image.png | left | 747x210](https://gw.alipayobjects.com/mdn/rms_da499f/afts/img/A*NySFTZrZ8l4AAAAAAAAAAABjARQnAQ "")
 
 
 可以看到，实现上图最适合的数据结构便是跳表或者二叉树（最接近匹配项查询）
@@ -516,7 +516,7 @@ __RheaKV 可以划分为两种类型的请求，两种类型需要不同的 fail
     2. RegionRouteTable 是一个红黑树结构存储的 region 路由表，startKey 为作为红黑树的key，只要查找 [startKey, endKey) 的子视图再加上一个 floorEntry(startKey) 即可
     3. 如下图例子，计算得出 [startKey, endKey) 横跨 region1, region2, region3 一共 3 个分区(region1 为 floor entry, region2 和 region3 为子视图部分)
 
-![image.png | left | 691x212](https://intranetproxy.alipay.com/skylark/lark/0/2019/png/11125/1548828975623-c1e126c3-6639-4198-b2a7-bdb50448e3e8.png "")
+![image.png | left | 691x212](https://gw.alipayobjects.com/mdn/rms_da499f/afts/img/A*5gBCRJZjEqAAAAAAAAAAAABjARQnAQ "")
 
 
 * __请求分裂: scan -> multi-region scan__
@@ -524,7 +524,7 @@ __RheaKV 可以划分为两种类型的请求，两种类型需要不同的 fail
     2. region2 -> regionScan(regionStartKey2, regionEndKey2)
     3. region3 -> regionScan(regionStartKey3, endKey)
 
-![image.png | left | 691x214](https://intranetproxy.alipay.com/skylark/lark/0/2019/png/11125/1548829029475-4b1122f8-bb25-40d6-b21d-f40292a4bd2b.png "")
+![image.png | left | 691x214](https://gw.alipayobjects.com/mdn/rms_da499f/afts/img/A*BLVgSaFlAgoAAAAAAAAAAABjARQnAQ "")
 
 
 * __遭遇 region split (分裂的标志是 region epoch 发生变化)__
@@ -535,7 +535,7 @@ __RheaKV 可以划分为两种类型的请求，两种类型需要不同的 fail
 
 
 
-![image.png | left | 635x201](https://cdn.nlark.com/lark/0/2018/png/11125/1541229291865-281b7f7a-628b-4cdd-95f3-643690768810.png "")
+![image.png | left | 635x201](https://gw.alipayobjects.com/mdn/rms_da499f/afts/img/A*Cr5gT4FFs3QAAAAAAAAAAABjARQnAQ "")
 
 
 * __遭遇 Invalid Peer (NOT\_LEADER 等错误)__
