@@ -3,3 +3,4 @@
 * [[核心引擎设计 | 核心引擎设计]]
 * '''用户指南''' 
 ** [[JRaft 用户指南 | JRaft 用户指南]]
+** [[JRaft RheaKV 用户指南 | JRaft RheaKV 用户指南]]
