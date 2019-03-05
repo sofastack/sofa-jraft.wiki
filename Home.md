@@ -22,7 +22,7 @@ RAFT 是一种新型易于理解的分布式一致性复制协议，由斯坦福
 Raft 作为复制状态机，是分布式系统中最核心最基础的组件，提供命令在多个节点之间有序复制和执行，当多个节点初始状态一致的时候，保证节点之间状态一致。系统只要多数节点存活就可以正常处理，它允许消息的延迟、丢弃和乱序，但是不允许消息的篡改（非拜占庭场景）。
 
 
-![image.png | left | 827x291](https://cdn.yuque.com/lark/0/2018/png/65050/1532080719303-41cbc035-85d8-44e5-b28c-47216e95f255.png "")
+![image.png | left | 827x291](https://gw.alipayobjects.com/mdn/rms_da499f/afts/img/A*SwENSqKh-KsAAAAAAAAAAABjARQnAQ "")
 
 Raft 可以解决分布式理论中的 CP，即一致性和分区容忍性，并不能解决 Available 的问题。其中包含分布式系统中一些通常的功能：
 * Leader Election
