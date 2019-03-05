@@ -19,7 +19,7 @@ RheaKV 是一个轻量级的分布式的嵌入式的 KV 存储 lib， rheaKV 包
 
 
 
-![rheakv-architecture.png | center | 747x564](https://intranetproxy.alipay.com/skylark/lark/0/2019/png/11125/1551767187751-c93b377b-2ced-4054-b702-fc0d3ea94b05.png "")
+![rheakv-architecture.png | center | 747x564](https://gw.alipayobjects.com/mdn/rms_da499f/afts/img/A*Yu6DTLP6ZJIAAAAAAAAAAABjARQnAQ "")
 
 
 ## 功能名词
