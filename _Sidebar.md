@@ -1,2 +1,0 @@
-'''Contents'''
-* [[Home | Jraft Wiki]]
