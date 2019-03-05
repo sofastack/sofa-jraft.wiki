@@ -166,12 +166,13 @@
 
 ![image.png | left | 286x187](https://gw.alipayobjects.com/mdn/rms_da499f/afts/img/A*N_rBQ6oKsv4AAAAAAAAAAABjARQnAQ "")
  
-    __Pre-Vote__: 如上图 S1 为当前 leader, 网络分区造成 S2 不断增加本地 term, 为了避免网络恢复后S2发起选举导致正在良心工作的 leader step-down, 从而导致整个集群重新发起选举, 在 request-vote 之前会先进行 pre-vote__(currentTerm + 1, lastLogIndex, lastLogTerm)__, 多数派成功后才会转换状态为 candidate 发起真正的 request-vote, 所以分区后的节点, pre-vote不会成功, 也就不会导致集群一段时间内无法正常提供服务
+__Pre-Vote__ : 如上图 S1 为当前 leader, 网络分区造成 S2 不断增加本地 term, 为了避免网络恢复后S2发起选举导致正在良心工作的 leader step-down, 从而导致整个集群重新发起选举, 在 request-vote 之前会先进行 pre-vote __(currentTerm + 1, lastLogIndex, lastLogTerm)__ , 多数派成功后才会转换状态为 candidate 发起真正的 request-vote, 所以分区后的节点, pre-vote不会成功, 也就不会导致集群一段时间内无法正常提供服务
 7. Asymmetric network partition tolerance: 非对称网络分区容忍性
 
 ![image.png | left | 267x175](https://gw.alipayobjects.com/mdn/rms_da499f/afts/img/A*sHgoQa2jywwAAAAAAAAAAABjARQnAQ "")
 
-    如上图 <span data-type="color" style="color:rgb(36, 41, 46)"><span data-type="background" style="background-color:rgb(255, 255, 255)">S1为当前 leader, S2 不断超时触发选主, S3 提升 term 打断当前 lease, 从而拒绝 leader 的更新, 这个时候可以增加一个 trick 的检查, 每个 follower 维护一个时间戳记录收到 leader 上数据更新的时间(也包括心跳), 只有超过 election timeout 之后才允许接受 request-vote 请求</span></span>
+如上图 S1为当前 leader, S2 不断超时触发选主, S3 提升 term 打断当前 lease, 从而拒绝 leader 的更新, 这个时候可以增加一个 trick 的检查, 每个 follower 维护一个时间戳记录收到 leader 上数据更新的时间(也包括心跳), 只有超过 election timeout 之后才允许接受 request-vote 请求
+
 8. Fault tolerance: 容错性, 少数派故障, 不影响系统整体可用性
     1. 机器掉电
     2. 强杀应用
