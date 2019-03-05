@@ -1,4 +1,4 @@
-# Jraft 用户指南 &amp; API 详解
+# JRaft 用户指南 &amp; API 详解
 
 ## 0. 基本概念说明
 
