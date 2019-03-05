@@ -1,4 +1,3 @@
-
 ## 准备工作
 贡献代码前需要先了解 git 工具的使用和 GitHub 网站的使用。
 - git 工具用法可以查看 [git 官方书籍](https://git-scm.com/book/zh/v1),需要阅读前几章来熟悉。
@@ -19,15 +18,30 @@
 SOFAJRAFT 所有修改都在分支上进行，修改完后提交 pull request，在 Code Review 后由项目维护人员 Merge  到主干。
 因此，在获取源码步骤介绍后，您需要：
 - 下载代码到本地，这一步您可以选择git/https方式。
- 	```git clone https://github.com/您的账号名/sofa-jraft ```
+
+  ```
+  git clone https://github.com/您的账号名/sofa-jraft
+  ```
 - 拉分支准备修改代码
-	```git branch add_xxx_feature```
+
+  ```
+  git branch add_xxx_feature
+  ```
 - 执行完上述命令后，您的代码仓库就切换到相应分支了。执行如下命令可以看到您当前分支：
-	```git branch -a```
+
+  ```
+  git branch -a
+  ```
 - 如果您想切换回主干，执行下面命令：
-	```git checkout -b master```
+
+  ```
+  git checkout -b master
+  ```
 - 如果您想切换回分支，执行下面命令：
-	```git checkout -b "branchName"```
+
+  ```
+  git checkout -b "branchName"
+  ```
 
 ### 修改代码提交到本地
 拉完分支后，就可以修改代码了。
