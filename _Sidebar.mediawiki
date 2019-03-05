@@ -1,5 +1,5 @@
 '''Contents'''
 * [[Home | 介绍]]
-* [[Code-design-cn | 核心引擎设计]]
+* [[核心引擎设计 | 核心引擎设计]]
 * '''用户指南''' 
 ** [[Jraft-user-guide | JRaft 用户指南]]
