@@ -149,7 +149,7 @@
 
 ### 功能支持
 1. Leader election: 选主
-2. Log replication and recovery: 日志复制和日志恢复, log recovery就是要保证已经被 commit 的数据一定不会丢失, log recovery 包含两个方面:
+2. Log replication and recovery: 日志复制和日志恢复, log replication 就是要保证已经被 commit 的数据一定不会丢失, log recovery 包含两个方面:
     1. Current term 日志恢复
         1. 主要针对一些 follower 节点重启加入集群或者是新增 follower 节点
     2. Prev term 日志恢复
