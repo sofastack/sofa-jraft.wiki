@@ -15,6 +15,8 @@
 要修改或新增功能，在提 issue 后，点击左上角的 ```fork``` 按钮，复制一份 SOFAJRAFT 主干代码到您的代码仓库。 
 
 ### 拉分支
+在这之前，可以先看看 SOFAJRAFT 的 [分支管理策略](https://github.com/alipay/sofa-jraft/wiki/Git-%E5%88%86%E6%94%AF%E7%AE%A1%E7%90%86%E7%AD%96%E7%95%A5)
+
 SOFAJRAFT 所有修改都在分支上进行，修改完后提交 pull request，在 Code Review 后由项目维护人员 Merge  到主干。
 因此，在获取源码步骤介绍后，您需要：
 - 下载代码到本地，这一步您可以选择git/https方式。
