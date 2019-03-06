@@ -1,4 +1,4 @@
-本文参考了 http://www.ruanyifeng.com/blog/2012/07/git.html
+本文参考了 [Git分支管理策略](http://www.ruanyifeng.com/blog/2012/07/git.html)
 
 # 一、主分支 master
 主分支只用来分布重大版本
