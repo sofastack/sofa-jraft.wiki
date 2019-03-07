@@ -198,7 +198,7 @@ __Pre-Vote__ : 如上图 S1 为当前 leader, 网络分区造成 S2 不断增加
 3. Append log in parallel: Leader 持久化 log entries 和向 followers 发送 log entries 是并行的
 4. Fully concurrent replication: Leader 向所有 follwers 发送 log 也是完全并发的
 5. Asynchronous: JRaft 中整个链路几乎没有任何阻塞, 完全异步的, 是一个 callback 编程模型
-6. ReadIndex: <span data-type="color" style="color:rgb(26, 26, 26)"><span data-type="background" style="background-color:rgb(255, 255, 255)">优化 raft read 走 raft log 的性能问题, 每次 read, 仅记录 commitIndex, 然后发送所有 peers heartbeat 来确认 leader 身份, 如果 leader 身份确认成功, 等到 applied index &gt;= commitIndex, 就可以返回 client read 了, 基于 ReadIndex 可以很方便的提供线性一致读, 不过 commitIndex 是需要从 leader 那里获取的, 多了一轮RPC</span></span>
+6. ReadIndex: <span data-type="color" style="color:rgb(26, 26, 26)"><span data-type="background" style="background-color:rgb(255, 255, 255)">优化 raft read 走 raft log 的性能问题, 每次 read, 仅记录 commitIndex, 然后发送所有 peers heartbeat 来确认 leader 身份, 如果 leader 身份确认成功, 等到 applied index &gt;= commitIndex, 就可以返回 client read 了, 基于 ReadIndex follower 也可以很方便的提供线性一致读, 不过 commitIndex 是需要从 leader 那里获取的, 多了一轮RPC</span></span>
 7. Lease Read: 通过租约(lease)保证 leader 的身份, 从而省去了 readIndex 每次 heartbeat 确认 leader 身份, 性能更好, 但是通过时钟维护 lease 本身并不是绝对的安全(jraft 中默认配置是 readIndex, 因为 readIndex 性能已足够好)
 
 ## JRaft 设计
