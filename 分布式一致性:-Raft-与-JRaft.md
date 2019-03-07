@@ -1,11 +1,12 @@
 # 分布式共识算法 (Consensus Algorithm)
 ## 如何理解分布式共识?
-* __多个参与者__ 针对 __某一件事__ 达成完全 __一致__ : 一件事, 一个结论
-* 已达成一致的结论, 不可推翻
+* __多个参与者__ 针对 __某一件事__ 达成完全 __一致__ ：一件事，一个结论
+* 已达成一致的结论，不可推翻
+
 ## 有哪些分布式共识算法?
-* Paxos: 被认为是分布式共识算法的根本, 其他都是其变种, 但是 paxos 论文中只给出了单个提案的过程, 并没有给出复制状态机中需要的 multi-paxos 的相关细节的描述, 实现 paxos 具有很高的工程复杂度(如多点可写, 允许日志空洞等?)
-* Zab: 被应用在 zookeeper 中, 业界使用广泛, 但没用抽象成通用 library
-* Raft: 以容易理解著称, 业界也涌现出很多 raft 实现, 比如 etcd, braft, tikv 等
+* Paxos：被认为是分布式共识算法的根本，其他都是其变种，但是 paxos 论文中只给出了单个提案的过程，并没有给出复制状态机中需要的 multi-paxos 的相关细节的描述，实现 paxos 具有很高的工程复杂度（如多点可写，允许日志空洞等）
+* Zab：被应用在 zookeeper 中，业界使用广泛，但没有抽象成通用的 library
+* Raft：以容易理解著称，业界也涌现出很多 raft 实现，比如大名鼎鼎的 etcd, braft, tikv 等
 
 # Raft 介绍
 ## 特点: Strong Leader
@@ -34,27 +35,34 @@
 3. Leader 收到多数派应答, 将 log 对应的'操作' 应用到状态机
 4. 回复 client 处理结果
 
+# 什么是 Raft？
+[Raft](https://raft.github.io/) 是一种更易于理解的分布式共识算法，核心协议本质上还是师承 paxos 的精髓，不同的是依靠 raft 模块化的拆分以及更加简化的设计，raft 协议相对更容易实现。
+
+模块化的拆分主要体现在：Raft 把一致性协议划分为 Leader 选举、MemberShip 变更、日志复制、Snapshot 等几个几乎完全解耦的模块
+
+更加简化的设计则体现在：Raft 不允许类似 paxos 中的乱序提交、简化系统中的角色状态（只有 Leader、Follower、Candidate三种角色）、限制仅 Leader 可写入、使用随机化的超时时间来设计 Leader Election 等等
+
 ## Raft 中的基本概念
+篇幅有限，这里只对 raft 中的几个概念做一个简单介绍，详细请参考 [raft paper](https://raft.github.io/raft.pdf)
 ### Raft-node 的 3 种角色/状态
 
-![image.png | left | 480x372](https://gw.alipayobjects.com/mdn/rms_da499f/afts/img/A*EK6gQYwiBXkAAAAAAAAAAABjARQnAQ "")
+![raft-node | left | 400x250](https://gw.alipayobjects.com/mdn/rms_da499f/afts/img/A*EK6gQYwiBXkAAAAAAAAAAABjARQnAQ)
 
+1. Follower：完全被动，不能发送任何请求，只接受并响应来自 leader 和 candidate 的 message，每个节点启动后的初始状态一定是 follower
+2. Leader：处理所有来自客户端的请求，以及复制 log 到所有 followers
+3. Candidate：用来竞选一个新 leader （candidate 由 follower 触发超时而来）
 
-1. Follower : 完全<span data-type="color" style="color:rgb(38, 38, 38)"><span data-type="background" style="background-color:rgb(255, 255, 255)">被动, 不能发送任何请求, 只接受并响应来自 leader 和 candidate 的 message, n</span></span>ode启动后的初始状态必须是 follower
-2. Leader: <span data-type="color" style="color:rgb(38, 38, 38)"><span data-type="background" style="background-color:rgb(255, 255, 255)">处理所有来自客户端的请求, 以及复制 log 到所有 followers</span></span>
-3. C<span data-type="color" style="color:rgb(38, 38, 38)"><span data-type="background" style="background-color:rgb(255, 255, 255)">andidate: 用来竞选一个新 leader (candidate 由 follower 触发超时而来)</span></span>
 ### Message 的 3 种类型
-1. <span data-type="color" style="color:rgb(38, 38, 38)"><span data-type="background" style="background-color:rgb(255, 255, 255)">RequestVote RPC: Candidate 发出</span></span>
-2. <span data-type="color" style="color:rgb(38, 38, 38)"><span data-type="background" style="background-color:rgb(255, 255, 255)">AppendEntries (Heartbeat) RPC: Leader 发出</span></span>
-3. <span data-type="color" style="color:rgb(38, 38, 38)"><span data-type="background" style="background-color:rgb(255, 255, 255)">InstallSnapshot RPC: Leader 发出</span></span>
+1. RequestVote RPC：由 candidate 发出
+2. AppendEntries (Heartbeat) RPC：由 leader 发出
+3. InstallSnapshot RPC：由 leader 发出
+
 ### 任期逻辑时钟
-* 时间被划分为一个个任期(term), term id 按时间轴单调递增
-* 每一个任期的开始都是 leader 选举, 选举成功之后, leader在任期内管理整个集群, 也就是 __'选举 + 常规操作'__
-* 每个任期最多一个 leader, 可以没有 leader (spilt-vote 导致)
+1. 时间被划分为一个个任期 (term)，term id 按时间轴单调递增
+2. 每一个任期的开始都是 leader 选举，选举成功之后，leader 在任期内管理整个集群，也就是 __'选举 + 常规操作'__
+3. 每个任期最多一个 leader，可能没有 leader (spilt-vote 导致)
 
-
-
-![image.png | left | 538x171](https://gw.alipayobjects.com/mdn/rms_da499f/afts/img/A*CTpYRa_CB_4AAAAAAAAAAABjARQnAQ "")
+![term.png | left | 500x200](https://gw.alipayobjects.com/mdn/rms_da499f/afts/img/A*CTpYRa_CB_4AAAAAAAAAAABjARQnAQ)
 
 
 ## Raft 功能分解
