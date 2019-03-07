@@ -67,7 +67,7 @@ git checkout -b fixbug/xxx master
 ```
 git checkout develop
 
-git merge --no-ff (fixbug) xxx
+git merge --no-ff fixbug/xxx
 ```
 
 最后再删除 ‘修补 bug’ 分支
