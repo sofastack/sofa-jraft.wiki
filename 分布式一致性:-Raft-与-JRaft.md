@@ -15,26 +15,21 @@
 
 更加简化的设计则体现在：Raft 不允许类似 paxos 中的乱序提交、简化系统中的角色状态（只有 Leader、Follower、Candidate三种角色）、限制仅 Leader 可写入、使用随机化的超时时间来设计 Leader Election 等等
 
-## 特点: Strong Leader
-1. 系统中必须存在且同一时刻只能有一个 leader, 只有 leader 可以接受 clients 发过来的请求
-2. Leader 负责主动与所有 followers 通信, 负责将'提案'发送给所有 followers, 同时收集多数派的 followers 应答
+## 特点：Strong Leader
+1. 系统中必须存在且同一时刻只能有一个 leader，只有 leader 可以接受 clients 发过来的请求
+2. Leader 负责主动与所有 followers 通信，负责将'提案'发送给所有 followers，同时收集多数派的 followers 应答
 3. Leader 还需向所有 followers 主动发送心跳维持领导地位(保持存在感)
 
-一句话总结 Strong Leader: __"你们不要 BB! 就按我说的做, 做完了向我汇报即可!"__
-另外, 身为 leader 必须保持一直 BB(heartbeat) 的状态, 否则就会有别人跳出来想要 BB
+一句话总结 Strong Leader: __"你们不要 BB! 按我说的做，做完了向我汇报!"__
+另外，身为 leader 必须保持一直 BB(heartbeat) 的状态，否则就会有别人跳出来想要 BB
 
-
-![image.png | left | 366x272](https://gw.alipayobjects.com/mdn/rms_da499f/afts/img/A*5Cw5Qp1oyYQAAAAAAAAAAABjARQnAQ "")
-
+![strong-leader.png | left | 350x250](https://gw.alipayobjects.com/mdn/rms_da499f/afts/img/A*5Cw5Qp1oyYQAAAAAAAAAAABjARQnAQ)
 
 ## 复制状态机
-对于一个无限增长的序列a[1, 2, 3…], 如果对于任意整数i, a[i]的值满足分布式一致性, 这个系统就满足一致性状态机的要求
-基本上所有的真实系统都会有源源不断的操作, 这时候单独对某个特定的值达成一致显然是不够的. 为了让真实系统保证所有的副本的一致性, 通常会把操作转化为 [write-ahead-log](https://en.wikipedia.org/wiki/Write-ahead_logging)(WAL). 然后让系统中所有副本对 WAL 保持一致, 这样每个副本按照顺序执行 WAL 里的操作, 就能保证最终的状态是一致的
+对于一个无限增长的序列 a[1, 2, 3…]，如果对于任意整数 i，a[i] 的值满足分布式一致性，这个系统就满足一致性状态机的要求
+基本上所有的真实系统都会有源源不断的操作，这时候单独对某个特定的值达成一致显然是不够的。为了让真实系统保证所有的副本的一致性，通常会把操作转化为 [write-ahead-log](https://en.wikipedia.org/wiki/Write-ahead_logging)(WAL)。然后让系统中所有副本对 WAL 保持一致，这样每个副本按照顺序执行 WAL 里的操作，就能保证最终的状态是一致的
 
-
-
-![image.png | left | 487x295](https://gw.alipayobjects.com/mdn/rms_da499f/afts/img/A*OiwGTZnO2uMAAAAAAAAAAABjARQnAQ "")
-
+![st.png | left | 450x250](https://gw.alipayobjects.com/mdn/rms_da499f/afts/img/A*OiwGTZnO2uMAAAAAAAAAAABjARQnAQ)
 
 1. Client 向 leader 发送写请求
 2. Leader 把'操作'转化为 WAL 写本地 log 的同时也将 log 复制到所有 followers
@@ -42,7 +37,7 @@
 4. 回复 client 处理结果
 
 ## Raft 中的基本概念
-篇幅有限，这里只对 raft 中的几个概念做一个简单介绍，详细请参考 [raft paper](https://raft.github.io/raft.pdf)
+
 ### Raft-node 的 3 种角色/状态
 
 ![raft-node | left | 400x250](https://gw.alipayobjects.com/mdn/rms_da499f/afts/img/A*EK6gQYwiBXkAAAAAAAAAAABjARQnAQ)
@@ -66,85 +61,76 @@
 
 ## Raft 功能分解
 ### Leader 选举
-* 超时驱动: Heartbeat / Election timeout
-* 随机的超时时间: 降低选举碰撞导致选票被瓜分的概率
-* 选举流程:
-    * F<span data-type="color" style="color:rgb(38, 38, 38)"><span data-type="background" style="background-color:rgb(255, 255, 255)">ollower --&gt; Candidate (选举超时触发)</span></span>
-        * 赢得选举: C<span data-type="color" style="color:rgb(38, 38, 38)"><span data-type="background" style="background-color:rgb(255, 255, 255)">andidate --&gt; Leader</span></span>
-        * 另一个节点赢得选举: C<span data-type="color" style="color:rgb(38, 38, 38)"><span data-type="background" style="background-color:rgb(255, 255, 255)">andidate --&gt; Follower</span></span>
-        * <span data-type="color" style="color:rgb(38, 38, 38)"><span data-type="background" style="background-color:rgb(255, 255, 255)">一段时间内没有任何节点器赢得选举: Candidate --&gt; Candidate</span></span>
-* 选举动作:
+* 超时驱动：Heartbeat/Election timeout
+* 随机的超时时间：降低选举碰撞导致选票被瓜分的概率
+* 选举流程：
+    * Follower --&gt; Candidate (选举超时触发)
+        * 赢得选举：Candidate --&gt; Leader
+        * 另一个节点赢得选举：Candidate --&gt; Follower
+        * 一段时间内没有任何节点器赢得选举：Candidate --&gt; Candidate
+* 选举动作：
     * Current term++
-    * 发送<span data-type="color" style="color:rgb(38, 38, 38)"><span data-type="background" style="background-color:rgb(255, 255, 255)">RequestVote RPC</span></span>
-* New Leader 选取原则 (<span data-type="color" style="color:#262626">最大提交原则</span>)
+    * 发送 RequestVote RPC
+* New Leader 选取原则 (最大提交原则)
     * Candidates include log info in RequestVote RPCs(index & term of last log entry)
-    * <span data-type="color" style="color:#262626">During elections, choose candidate with log most likely to contain all committed entries</span>
-    * <span data-type="color" style="color:#262626">Voting server V denies vote if its log is “more complete”:</span>
-        <span data-type="color" style="color:#F5222D">(lastTermV &gt; lastTermC) ||</span>
-        <span data-type="color" style="color:#F5222D">((lastTermV == lastTermC) &amp;&amp; (lastIndexV &gt; lastIndexC))</span>
+    * During elections, choose candidate with log most likely to contain all committed entries
+    * Voting server V denies vote if its log is “more complete”:
+        (lastTermV &gt; lastTermC) || 
+        ((lastTermV == lastTermC) &amp;&amp; (lastIndexV &gt; lastIndexC))
     * Leader will have “most complete” log among electing majority
-* 安全性: 一个 term, 最多选出一个 leader, 可以没 leader, 下一个 term 再选
+* 安全性：一个 term，最多选出一个 leader，可以没 leader，下一个 term 再选
 
+![safe-term | left | 450x80](https://gw.alipayobjects.com/mdn/rms_da499f/afts/img/A*vC1PR4snguoAAAAAAAAAAABjARQnAQ)
 
-
-![image.png | left | 447x79](https://gw.alipayobjects.com/mdn/rms_da499f/afts/img/A*vC1PR4snguoAAAAAAAAAAABjARQnAQ "")
-
-
-* 影响 raft 选举成功率的几个时间参数:
-    * RTT(Round Trip Time): 网络延时
-    * Heartbeat timeout: 心跳间隔, 通常应该比 election timeout 小一个数量级, 目的是<span data-type="color" style="color:rgb(38, 38, 38)"><span data-type="background" style="background-color:rgb(255, 255, 255)">让 leader 能够持续发送心跳来阻止 followers 触发选举</span></span>
-    * Election timeout: Leader 与 followers 间通信超时触发选举的时间
-    * MTBF(Meantime Between Failure): Servers 连续常规故障时间间隔
+* 影响 raft 选举成功率的几个时间参数：
+    * RTT(Round Trip Time)：网络延时
+    * Heartbeat timeout：心跳间隔，通常应该比 election timeout 小一个数量级，目的是让 leader 能够持续发送心跳来阻止 followers 触发选举
+    * Election timeout：Leader 与 followers 间通信超时触发选举的时间
+    * MTBF(Meantime Between Failure)：Servers 连续常规故障时间间隔
         `RTT << Heartbeat timeout < Election timeout(ET) << MTBF`
-* 随机选主触发时间: `Random(ET, 2ET)`
+* 随机选主触发时间：`Random(ET, 2ET)`
 
 ### 日志复制
 
-
-
-![image.png | left | 483x210](https://gw.alipayobjects.com/mdn/rms_da499f/afts/img/A*dY0aTYArhPIAAAAAAAAAAABjARQnAQ "")
-
+![log-replication | left | 450x200](https://gw.alipayobjects.com/mdn/rms_da499f/afts/img/A*dY0aTYArhPIAAAAAAAAAAABjARQnAQ)
 
 * Raft 日志格式
     * `(TermId, LogIndex, LogValue)`
     * 其中 `(TermId, LogIndex)` 能确定唯一一条日志
-* Log replication关键点
-    * 连续性: 日志不允许出现空洞
-    * 有效性:
-        * 不同节点, 拥有相同 term 和 logIndex 的日志 value 一定相同
+* Log replication 关键点
+    * 连续性：日志不允许出现空洞
+    * 有效性：
+        * 不同节点，拥有相同 term 和 logIndex 的日志 value 一定相同
         * Leader 上的日志一定是有效的
-        * Follower 上的日志是否有效, 通过 leader 日志对比判断 (<span data-type="color" style="color:#F5222D">How?</span>)
+        * Follower 上的日志是否有效，通过 leader 日志对比判断
 * Followers 日志有效性检查
     * AppendEntries RPC 中还会携带前一条日志的唯一标识 `(prevTermId, prevLogIndex)`
     * 递归推导
 * Followers 日志恢复
-    * Leader 将 nextIndex 递减并重发 AppendEntries, 直到与 leader 日志一致
+    * Leader 将 nextIndex 递减并重发 AppendEntries，直到与 leader 日志一致
 
-
-
-![image.png | left | 423x168](https://gw.alipayobjects.com/mdn/rms_da499f/afts/img/A*8xqPR7ZR7EsAAAAAAAAAAABjARQnAQ "")
-
+![log-replication-2.png | left | 400x150](https://gw.alipayobjects.com/mdn/rms_da499f/afts/img/A*8xqPR7ZR7EsAAAAAAAAAAABjARQnAQ)
 
 ### Commit Index 推进
-* CommitIndex `(TermId, LogIndex)` :
-    * 所谓 commitIndex, 就是已达成多数派, 可以应用到状态机的最新的日志位置
-    * 日志被复制到 followers 后, 先持久化, 并不能马上被应用到状态机
-    * 只有 leader 知道日志是否达成多数派, 是否可以应用到状态机
-    * Followers 记录 leader 发来的当前 commitIndex, 所有小于等于 commitIndex 的日志均可以应用到状态机
-* CommitIndex推进:
+* CommitIndex `(TermId, LogIndex)`：
+    * 所谓 commitIndex，就是已达成多数派，可以应用到状态机的最新的日志位置
+    * 日志被复制到 followers 后，先持久化，并不能马上被应用到状态机
+    * 只有 leader 知道日志是否达成多数派，是否可以应用到状态机
+    * Followers 记录 leader 发来的当前 commitIndex，所有小于等于 commitIndex 的日志均可以应用到状态机
+* CommitIndex推进：
     * Leader 在下一个 AppendEntries RPC (也包括 Heartbeat)中携带当前的 commitIndex
-    * Followers 检查日志有效性通过则接受 AppendEntries 并同时更新本地 commitIndex, 最后把所有小于等于 commitIndex 的日志应用到状态机
+    * Followers 检查日志有效性通过则接受 AppendEntries 并同时更新本地 commitIndex，最后把所有小于等于 commitIndex 的日志应用到状态机
 
 ### AppendEntries RPC
-* 完整信息: (currentTerm, logE<span data-type="color" style="color:rgb(38, 38, 38)"><span data-type="background" style="background-color:rgb(250, 250, 250)">ntries[], prevTerm, prevLogIndex, commitTerm, commitLogIndex)</span></span>
-* currentTerm, logE<span data-type="color" style="color:rgb(38, 38, 38)"><span data-type="background" style="background-color:rgb(250, 250, 250)">ntries[]: 日志信息, 为了效率, 日志通常为多条</span></span>
-* <span data-type="color" style="color:rgb(38, 38, 38)"><span data-type="background" style="background-color:rgb(250, 250, 250)">prevTerm, prevLogIndex: 日志有效性检查</span></span>
-* <span data-type="color" style="color:rgb(38, 38, 38)"><span data-type="background" style="background-color:rgb(250, 250, 250)">commitTerm, commitLogIndex: 最新的提交日志位点(commitIndex)</span></span>
+* 完整信息: (currentTerm, logEntries[], prevTerm, prevLogIndex, commitTerm, commitLogIndex)
+* currentTerm, logEntries[]：日志信息，为了效率，日志通常为多条
+* prevTerm, prevLogIndex：日志有效性检查
+* commitTerm, commitLogIndex：最新的提交日志位点(commitIndex)
 
-### 阶段小结: 现在我们能用 raft 做什么?
-* 连续确定多个提案, 确保集群中各个系统节点状态完全一致
-* 自动选主, 保证在只有少数派宕机的情况下持续可用
-* 日志强同步, 宕机后零数据丢失
+### 阶段小结：现在我们能用 raft 做什么?
+* 连续确定多个提案，确保集群中各个系统节点状态完全一致
+* 自动选主，保证在只有少数派宕机的情况下持续可用
+* 日志强同步，宕机后零数据丢失
 
 # 什么是 JRaft？
 JRaft 是一个基于 [RAFT](https://raft.github.io/) 一致性算法的生产级高性能 Java 实现，支持 MULTI-RAFT-GROUP，适用于高负载低延迟的场景。 使用 JRaft 你可以专注于自己的业务领域，由 JRaft 负责处理所有与 RAFT 相关的技术难题，并且 JRaft 非常易于使用，你可以通过几个示例在很短的时间内掌握它。
