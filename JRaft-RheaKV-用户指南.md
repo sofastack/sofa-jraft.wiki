@@ -281,10 +281,7 @@ if (rheaKVStore.init(opts)) {
 ## 核心设计
 ### KV模块内部处理流程
 
-
-
-![image.png | left | 747x463](https://gw.alipayobjects.com/mdn/rms_da499f/afts/img/A*VsIgSqmCSQUAAAAAAAAAAABjARQnAQ "")
-
+![kv-design.png | left | 700x450](https://gw.alipayobjects.com/mdn/rms_da499f/afts/img/A*VsIgSqmCSQUAAAAAAAAAAABjARQnAQ)
 
 #### RheaKVStore
 最上层 User API，默认实现为 DefaultRheaKVStore， RheaKVStore 为纯异步实现，所以通常阻塞调用导致的客户端出现瓶颈，理论上不会在RheaKV上遭遇，DefaultRheaKVStore 实现了包括请求路由、request 分裂、response 聚合以及失败重试等功能
@@ -318,9 +315,7 @@ RheaKV 的 raft 入口，从这里开始 raft 流程
 
 ### PD 模块内部处理流程
 
-
-
-![image.png | left | 747x673](https://gw.alipayobjects.com/mdn/rms_da499f/afts/img/A*38DLRJ_YScUAAAAAAAAAAABjARQnAQ "")
+![pd-design.png | left | 700x600](https://gw.alipayobjects.com/mdn/rms_da499f/afts/img/A*38DLRJ_YScUAAAAAAAAAAABjARQnAQ)
 
 
 #### 概述
