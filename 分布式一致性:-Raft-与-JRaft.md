@@ -8,7 +8,13 @@
 * Zab：被应用在 zookeeper 中，业界使用广泛，但没有抽象成通用的 library
 * Raft：以容易理解著称，业界也涌现出很多 raft 实现，比如大名鼎鼎的 etcd, braft, tikv 等
 
-# Raft 介绍
+# 什么是 Raft？
+[Raft](https://raft.github.io/) 是一种更易于理解的分布式共识算法，核心协议本质上还是师承 paxos 的精髓，不同的是依靠 raft 模块化的拆分以及更加简化的设计，raft 协议相对更容易实现。
+
+模块化的拆分主要体现在：Raft 把一致性协议划分为 Leader 选举、MemberShip 变更、日志复制、Snapshot 等几个几乎完全解耦的模块
+
+更加简化的设计则体现在：Raft 不允许类似 paxos 中的乱序提交、简化系统中的角色状态（只有 Leader、Follower、Candidate三种角色）、限制仅 Leader 可写入、使用随机化的超时时间来设计 Leader Election 等等
+
 ## 特点: Strong Leader
 1. 系统中必须存在且同一时刻只能有一个 leader, 只有 leader 可以接受 clients 发过来的请求
 2. Leader 负责主动与所有 followers 通信, 负责将'提案'发送给所有 followers, 同时收集多数派的 followers 应答
@@ -34,13 +40,6 @@
 2. Leader 把'操作'转化为 WAL 写本地 log 的同时也将 log 复制到所有 followers
 3. Leader 收到多数派应答, 将 log 对应的'操作' 应用到状态机
 4. 回复 client 处理结果
-
-# 什么是 Raft？
-[Raft](https://raft.github.io/) 是一种更易于理解的分布式共识算法，核心协议本质上还是师承 paxos 的精髓，不同的是依靠 raft 模块化的拆分以及更加简化的设计，raft 协议相对更容易实现。
-
-模块化的拆分主要体现在：Raft 把一致性协议划分为 Leader 选举、MemberShip 变更、日志复制、Snapshot 等几个几乎完全解耦的模块
-
-更加简化的设计则体现在：Raft 不允许类似 paxos 中的乱序提交、简化系统中的角色状态（只有 Leader、Follower、Candidate三种角色）、限制仅 Leader 可写入、使用随机化的超时时间来设计 Leader Election 等等
 
 ## Raft 中的基本概念
 篇幅有限，这里只对 raft 中的几个概念做一个简单介绍，详细请参考 [raft paper](https://raft.github.io/raft.pdf)
