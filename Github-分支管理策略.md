@@ -22,7 +22,7 @@ git merge --no-ff develop
 
 # 三、临时性分支
 除了常设分支以外，还有一些临时性分支，用于应对一些特定目的的版本开发。临时性分支主要有以下几种：
-* 分能分支 (feat)
+* 功能分支 (feat)
 * 普通 fix 分支 (fix)
 * 修补 bug 分支 (fixbug)
 * 预发布分支 (release)
