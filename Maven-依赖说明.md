@@ -19,17 +19,7 @@
     <dependency>
         <groupId>com.alipay.sofa</groupId>
         <artifactId>bolt</artifactId>
-        <version>1.5.2</version>
-    </dependency>
-    <dependency>
-        <groupId>io.netty</groupId>
-        <artifactId>netty-all</artifactId>
-        <version>4.1.13.Final</version>
-    </dependency>
-    <dependency>
-        <groupId>com.alipay.sofa.common</groupId>
-        <artifactId>sofa-common-tools</artifactId>
-        <version>1.0.12</version>
+        <version>1.5.3</version>
     </dependency>
     <dependency>
         <groupId>com.alipay.sofa</groupId>
