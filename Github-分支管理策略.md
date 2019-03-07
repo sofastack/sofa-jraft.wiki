@@ -32,11 +32,11 @@ git merge --no-ff develop
 # 四、功能分支
 它是为了开发某种特定功能，从 develop 分支上面分出来的。开发完成后，要再并入 develop。
 
-功能分支的名字，可以采用 `(feat) *` 的形式命名。
+功能分支的名字，可以采用 `feat/*` 的形式命名。
 
 创建一个功能分支：
 ```
-git checkout -b (feat) xxx develop
+git checkout -b feat/xxx develop
 ```
 
 开发完成后，将功能分支以 PR 的形式 merge 到 develop 分支，然后删除功能分支
@@ -44,11 +44,11 @@ git checkout -b (feat) xxx develop
 # 五、普通 fix 分支
 普通的局部代码优化（非 bug），从 develop 分支上面分出来的。开发完成后，要再并入 develop。
 
-功能分支的名字，可以采用 `(fix) *` 的形式命名。
+功能分支的名字，可以采用 `fix/*` 的形式命名。
 
 创建一个普通 fix 分支：
 ```
-git checkout -b (fix) xxx develop
+git checkout -b fix/xxx develop
 ```
 
 开发完成后，将功能分支已 PR 的形式 merge 到 develop 分支，然后删除功能分支
@@ -56,11 +56,11 @@ git checkout -b (fix) xxx develop
 # 六、修补 bug 分支
 软件正式发布以后，难免会出现 bug。这时就需要创建一个分支，进行 bug 修补。
 
-修补 bug 分支是从 master 分支上面分出来的。修补结束以后，再合并进 master 和 develop 分支。它的命名，可以采用 `(fixbug) *` 的形式。
+修补 bug 分支是从 master 分支上面分出来的。修补结束以后，再合并进 master 和 develop 分支。它的命名，可以采用 `fixbug/*` 的形式。
 
 创建一个修补 bug 分支：
 ```
-git checkout -b (fixbug) xxx master
+git checkout -b fixbug/xxx master
 ```
 
 修补结束后，以 PR 的形式 merge 到 master 分支，再合并到 develop 分支：
@@ -75,11 +75,11 @@ git merge --no-ff (fixbug) xxx
 # 七、预发布分支
 它是指发布正式版本之前（即合并到 master 分支之前），我们可能需要有一个预发布的版本进行测试。
 
-预发布分支是从 develop 分支上面分出来的，预发布结束以后，必须合并进 develop 和 master 分支。它的命名，可以采用 `(release) *` 的形式。
+预发布分支是从 develop 分支上面分出来的，预发布结束以后，必须合并进 develop 和 master 分支。它的命名，可以采用 `release/*` 的形式。
 
 创建一个预发布分支：
 ```
-git checkout -b (release) xxx develop
+git checkout -b release/xxx develop
 ```
 确认没有问题后，以 PR 的形式合并到 master 分支
 
@@ -87,6 +87,6 @@ git checkout -b (release) xxx develop
 ```
 git checkout develop
 
-git merge --no-ff (release) xxx
+git merge --no-ff release/xxx
 ```
 最后，删除预发布分支
