@@ -1,5 +1,7 @@
 # Benchmark 数据
 
+# [测试代码](https://github.com/alipay/sofa-jraft/tree/master/jraft-example/src/main/java/com/alipay/sofa/jraft/benchmark)
+
 # 测试环境&条件
 * 3 台 16C 20G 内存机器作为 server node (3 副本)
 * 2 ~ 8 台 8C 机器作为 client
