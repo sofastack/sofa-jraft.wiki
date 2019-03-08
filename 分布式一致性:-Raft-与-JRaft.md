@@ -47,9 +47,9 @@
 3. Candidate：用来竞选一个新 leader （candidate 由 follower 触发超时而来）
 
 ### Message 的 3 种类型
-1. RequestVote RPC：由 candidate 发出
-2. AppendEntries (Heartbeat) RPC：由 leader 发出
-3. InstallSnapshot RPC：由 leader 发出
+1. RequestVote RPC：由 candidate 发出，用于发送投票请求
+2. AppendEntries (Heartbeat) RPC：由 leader 发出，用于 leader 向 followers 复制日志条目，也会用作 Heartbeat （日志条目为空即为 Heartbeat）
+3. InstallSnapshot RPC：由 leader 发出，用于快照传输，虽然多数情况都是每个服务器独立创建快照，但是leader 有时候必须发送快照给一些落后太多的 follower，这通常发生在 leader 已经丢弃了下一条要发给该follower 的日志条目(Log Compaction 时清除掉了) 的情况下
 
 ### 任期逻辑时钟
 1. 时间被划分为一个个任期 (term)，term id 按时间轴单调递增
@@ -144,7 +144,7 @@ JRaft 是从百度的 [braft](https://github.com/brpc/braft) 移植而来，做�
 ### 功能支持
 1. Leader election：Leader 选举，这个不多说，上面已介绍过 raft 中的 leader 机制
 2. Log replication and recovery：日志复制和日志恢复
-	- Log replication 就是要保证已经被 commit 的数据一定不会丢失
+	- Log replication 就是要保证已经被 commit 的数据一定不会丢失，即一定要成功复制到多数派
 	- Log recovery 包含两个方面：
 		- Current term 日志恢复
 			- 主要针对一些 follower 节点重启加入集群或者是新增 follower 节点后如何追日志
@@ -167,7 +167,7 @@ JRaft 是从百度的 [braft](https://github.com/brpc/braft) 移植而来，做�
 	![asymmetric-net-partition-tolerance | left | 200x150](https://gw.alipayobjects.com/mdn/rms_da499f/afts/img/A*sHgoQa2jywwAAAAAAAAAAABjARQnAQ)
 
 	如上图 S1 为当前 leader，S2 不断超时触发选主，S3 提升 term 打断当前 lease，从而拒绝 leader 的更新。
-	- 在 JRaft 中增加了一个 trick 的检查，每个 follower 维护一个时间戳记录下收到 leader 上数据更新的时间(也包括心跳)，只有超过 election timeout 之后才允许接受 request-vote 请求
+	- 在 JRaft 中增加了一个 tick 的检查，每个 follower 维护一个时间戳记录下收到 leader 上数据更新的时间(也包括心跳)，只有超过 election timeout 之后才允许接受 request-vote 请求
 8. Fault tolerance：容错性，少数派故障不影响系统整体可用性，包括但不限于：
 	- 机器掉电
 	- 强杀应用
@@ -194,7 +194,7 @@ JRaft 是从百度的 [braft](https://github.com/brpc/braft) 移植而来，做�
 		- 要保证日志不丢，一般每条 log entry 都要进行 fsync 同步刷盘，比较耗时，JRaft 中做了合并写入的优化
 	- 批量应用到状态机
 	需要说明的是，虽然 JRaft 中大量使用了 batch 技巧，但对单个请求的延时并无任何影响，JRaft 中不会对请求做延时的攒批处理
-2. Replication pipeline：流水线复制，通常 leader 跟 followers 节点的 log 同步是串行 batch 的方式，每个 batch 发送之后需要等待 batch 同步完成之后才能继续发送下一批(ping-pong)，这样会导致较长的延迟。JRaft 中通过 leader 跟 followers 节点之间的 pipeline 复制来改进，非常有效降低了数据同步的延迟, 提高吞吐
+2. Replication pipeline：流水线复制，通常 leader 跟 followers 节点的 log 同步是串行 batch 的方式，每个 batch 发送之后需要等待 batch 同步完成之后才能继续发送下一批(ping-pong)，这样会导致较长的延迟。JRaft 中通过 leader 跟 followers 节点之间的 pipeline 复制来改进，非常有效降低了数据同步的延迟, 提高吞吐。经我们测试，开启 pipeline 可以将吞吐提升 30% 以上，详细数据请参照 [benchmark](https://github.com/alipay/sofa-jraft/wiki/Benchmark-%E6%95%B0%E6%8D%AE)
 3. Append log in parallel：在 JRaft 中 leader 持久化 log entries 和向 followers 发送 log entries 是并行的
 4. Fully concurrent replication：Leader 向所有 follwers 发送 log 也是完全相互独立和并发的
 5. Asynchronous：JRaft 中整个链路几乎没有任何阻塞，完全异步的，是一个完全的 callback 编程模型
