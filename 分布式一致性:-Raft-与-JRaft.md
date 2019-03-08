@@ -1,6 +1,6 @@
 # 分布式共识算法 (Consensus Algorithm)
 ## 如何理解分布式共识?
-* __多个参与者__ 针对 __某一件事__ 达成完全 __一致__ ：一件事，一个结论
+* **多个参与者** 针对 **某一件事** 达成完全 **一致** ：一件事，一个结论
 * 已达成一致的结论，不可推翻
 
 ## 有哪些分布式共识算法?
@@ -20,7 +20,7 @@
 2. Leader 负责主动与所有 followers 通信，负责将'提案'发送给所有 followers，同时收集多数派的 followers 应答
 3. Leader 还需向所有 followers 主动发送心跳维持领导地位(保持存在感)
 
-一句话总结 Strong Leader: __"你们不要 BB! 按我说的做，做完了向我汇报!"__
+一句话总结 Strong Leader: **"你们不要 BB! 按我说的做，做完了向我汇报!"**
 另外，身为 leader 必须保持一直 BB(heartbeat) 的状态，否则就会有别人跳出来想要 BB
 
 ![strong-leader.png | left | 350x250](https://gw.alipayobjects.com/mdn/rms_da499f/afts/img/A*5Cw5Qp1oyYQAAAAAAAAAAABjARQnAQ)
@@ -53,7 +53,7 @@
 
 ### 任期逻辑时钟
 1. 时间被划分为一个个任期 (term)，term id 按时间轴单调递增
-2. 每一个任期的开始都是 leader 选举，选举成功之后，leader 在任期内管理整个集群，也就是 __'选举 + 常规操作'__
+2. 每一个任期的开始都是 leader 选举，选举成功之后，leader 在任期内管理整个集群，也就是 **'选举 + 常规操作'**
 3. 每个任期最多一个 leader，可能没有 leader (spilt-vote 导致)
 
 ![term.png | left | 500x200](https://gw.alipayobjects.com/mdn/rms_da499f/afts/img/A*CTpYRa_CB_4AAAAAAAAAAABjARQnAQ)
@@ -243,7 +243,7 @@ JRaft 是从百度的 [braft](https://github.com/brpc/braft) 移植而来，做�
 
 如上图 Client A、B、C、D 均符合线性一致读，其中 D 看起来是 stale read，其实并不是，D 请求横跨了 3 个阶段，而读可能发生在任意时刻，所以读到 1 或 2 都行
 
-__重要：接下来的讨论均基于一个大前提，就是业务状态机的实现必须是满足线性一致性的，简单说就是也要具有 java volatile 的语义__
+**重要：接下来的讨论均基于一个大前提，就是业务状态机的实现必须是满足线性一致性的，简单说就是也要具有 java volatile 的语义**
 
 1. 要实现线性一致读，首先我们简单直接一些，是否可以直接从当前 leader 节点读?
 	- 仔细一想，这显然行不通，因为你无法确定这一刻当前的 'leader' 真的是 leader，比如在网络分区的情况下，它可能已经被推翻王朝却不自知
@@ -280,8 +280,8 @@ __重要：接下来的讨论均基于一个大前提，就是业务状态机的
 	- 我们想想前面的实现方案的本质是什么：
 		- 首先我们定义两个状态：日志状态（log_state）和状态机状态（st_state），Leader 的 log_state 反映了当前 raft group 最新的数据状态，因为所有的写请求一定都先记录在 raft log 中
 		- 当 leader 接收到 read_request 那一刻，以 log_state 作为逻辑时间参考点，等到 st_state 追上之前记录 log_state 时，显然 read_request 那个时间点的所有数据已经全部应用到状态机，自然是能保证线性一致读了(只要你的业务状态机能保证可见性)
-		- __总结起来即是等待当前节点的状态机达到了接收 read_request 那一刻的时间点相同甚至更新的状态（applyIndex >= commitIndex）__
-	- 通过以上分析可以看到 applyIndex >= commitIndex 的约束其实很保守，__本质上我们只要保证当前时刻，当前节点状态机一定是最新即可__
+		- **总结起来即是等待当前节点的状态机达到了接收 read_request 那一刻的时间点相同甚至更新的状态（applyIndex >= commitIndex）**
+	- 通过以上分析可以看到 applyIndex >= commitIndex 的约束其实很保守，**本质上我们只要保证当前时刻，当前节点状态机一定是最新即可**
 	- 那么问题来了，leader 节点的状态机能保证一定是最新的吗?
 		- 首先 leader 节点的 log 一定是最新的，即使新选举产生的 leader，它也一定包含全部的 commit log，但它的状态机却可能落后于旧的 leader
 		- 不过等到 leader 成功应用了自己当前 term 的第一条 log 之后，它的状态机就一定是最新的
@@ -338,6 +338,24 @@ public void readFromQuorum(String key, AsyncContext asyncContext) {
 ### 二、基于 JRaft 的 RheaKV 的设计
 
 ![rheakv | left | 700x550](https://gw.alipayobjects.com/mdn/rms_da499f/afts/img/A*6K1mTq0z-TkAAAAAAAAAAABjARQnAQ)
+
+#### 功能名词
+**PD**
+    - 全局的中心总控节点，负责整个集群的调度，不需要自管理的集群可不启用 PD (一个 PD 可管理多个集群，基于 clusterId 隔离)
+
+**Store**
+    - 集群中的一个物理存储节点，一个 store 包含一个或多个 region
+
+**Region**
+    - 最小的 KV 数据单元，每个 region 都有一个左闭右开的区间 [startKey, endKey), 可根据请求流量/负载/数据量大小等指标自动分裂以及自动副本搬迁
+
+#### 特点
+- 嵌入式
+- 强一致性
+- 自驱动
+	- 自诊断, 自优化, 自决策
+
+以上几点(尤其2，3) 基本都是依托于 JRaft 自身的功能来实现，详细介绍请参考 JRaft 文档
 
 # [JRaft 详细文档](https://github.com/alipay/sofa-jraft/wiki)
 
