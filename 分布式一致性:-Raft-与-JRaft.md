@@ -342,7 +342,7 @@ public void readFromQuorum(String key, AsyncContext asyncContext) {
 # [JRaft 详细文档](https://github.com/alipay/sofa-jraft/wiki)
 
 # 致谢
-JRaft 是从百度的 braft 移植而来，感谢百度 braft 团队提供如此优秀的 C++ RAFT 实现，也要感谢 tikv 团队，线性一致读相关优化以及 KV 模块的设计，从 tikv 上受益良多
+感谢 [braft](https://github.com/brpc/braft)、[etcd](https://github.com/etcd-io/etcd)、[tikv](https://github.com/tikv/tikv) 贡献了优秀的 raft 实现，JRaft 受益良多
 
 # 招聘
 蚂蚁金服中间件团队持续在寻找对于基础中间件（如消息、数据中间件以及分布式计算等）以及下一代高性能面向实时分析的时序数据库等方向充满热情的小伙伴加入，有意者请联系 boyan@antfin.com
