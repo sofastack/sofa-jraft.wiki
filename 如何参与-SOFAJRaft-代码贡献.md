@@ -6,18 +6,18 @@
 ## GitHub 贡献代码流程
 
 ### 提交issue
-不论您是修复 SOFAJRAFT 的 bug 还是新增 SOFAJRAFT 的功能，在您提交代码之前，在 SOFAJRAFT 的 GitHub 上提交一个 issue，描述您要修复的问题或者要增加的功能。这么做有几个好处:
+不论您是修复 SOFAJRaft 的 bug 还是新增 SOFAJRaft 的功能，在您提交代码之前，在 SOFAJRaft 的 GitHub 上提交一个 issue，描述您要修复的问题或者要增加的功能。这么做有几个好处:
 - 不会与其它开发者或是他们对这个项目的计划发生冲突，产生重复工作。
-- SOFAJRAFT 的维护人员会对您提的 bug 或者新增功能进行相关讨论，确定该修改是不是必要，有没有提升的空间或更好的办法。
+- SOFAJRaft 的维护人员会对您提的 bug 或者新增功能进行相关讨论，确定该修改是不是必要，有没有提升的空间或更好的办法。
 - 在达成一致后再开发，并提交代码，减少双方沟通成本，也减少 pull request 被拒绝的情况。
 
 ### 获取源码
-要修改或新增功能，在提 issue 后，点击左上角的 ```fork``` 按钮，复制一份 SOFAJRAFT 主干代码到您的代码仓库。 
+要修改或新增功能，在提 issue 后，点击左上角的 ```fork``` 按钮，复制一份 SOFAJRaft 主干代码到您的代码仓库。 
 
 ### 拉分支
-在这之前，可以先看看 SOFAJRAFT 的 [分支管理策略](https://github.com/alipay/sofa-jraft/wiki/Github-%E5%88%86%E6%94%AF%E7%AE%A1%E7%90%86%E7%AD%96%E7%95%A5)
+在这之前，可以先看看 SOFAJRaft 的 [分支管理策略](https://github.com/alipay/sofa-jraft/wiki/Github-%E5%88%86%E6%94%AF%E7%AE%A1%E7%90%86%E7%AD%96%E7%95%A5)
 
-SOFAJRAFT 所有修改都在分支上进行，修改完后提交 pull request，在 Code Review 后由项目维护人员 Merge  到主干。
+SOFAJRaft 所有修改都在分支上进行，修改完后提交 pull request，在 Code Review 后由项目维护人员 Merge  到主干。
 因此，在获取源码步骤介绍后，您需要：
 - 下载代码到本地，这一步您可以选择git/https方式。
 
@@ -50,7 +50,7 @@ SOFAJRAFT 所有修改都在分支上进行，修改完后提交 pull request，
 
 #### 修改代码注意事项
 - 代码风格保持一致
-  SOFAJRAFT 通过 Maven 插件来保持代码格式一致。在提交代码前，务必本地执行
+  SOFAJRaft 通过 Maven 插件来保持代码格式一致。在提交代码前，务必本地执行
   ```
   mvn clean compile
   ```
@@ -82,10 +82,10 @@ SOFAJRAFT 所有修改都在分支上进行，修改完后提交 pull request，
 ```
 git push origin "branchname"
 ```
-如果前面您是通过 fork 来做的，那么这里的 origin 是 push 到您的代码仓库，而不是 SOFAJRAFT 的代码仓库。
+如果前面您是通过 fork 来做的，那么这里的 origin 是 push 到您的代码仓库，而不是 SOFAJRaft 的代码仓库。
 
 #### 提交合并代码到主干的请求
-在的代码提交到 GitHub 后，您就可以发送请求来把您改好的代码合入 SOFAJRAFT 主干代码了。此时您需要进入您的 GitHub 上的对应仓库，按右上角的 ```pull request``` 按钮。选择目标分支，一般就是 master，系统会通知 SOFAJRAFT 的人员， SOFAJRAFT 人员会 Review 您的代码，符合要求后就会合入主干，成为 SOFAJRAFT 的一部分。
+在的代码提交到 GitHub 后，您就可以发送请求来把您改好的代码合入 SOFAJRaft 主干代码了。此时您需要进入您的 GitHub 上的对应仓库，按右上角的 ```pull request``` 按钮。选择目标分支，一般就是 master，系统会通知 SOFAJRaft 的人员， SOFAJRaft 人员会 Review 您的代码，符合要求后就会合入主干，成为 SOFAJRaft 的一部分。
 
 #### 代码 Review
 在您提交代码后，您的代码会被指派给维护人员 Review，请耐心等待。如果在数天后，仍然没有人对您的提交给予任何回复，可以在 PR 下面留言，并 @ 对应的人员。
@@ -93,5 +93,5 @@ git push origin "branchname"
 对于代码 Review 的意见会直接备注到到对应 PR 或者 Issue。如果觉得建议是合理的，也请您把这些建议更新到您的补丁中。
 
 #### 合并代码到主干
-在代码 Review 通过后，就由 SOFAJRAFT 维护人员操作合入主干了。这一步不用参与，代码合并之后，您会收到合并成功的提示。
+在代码 Review 通过后，就由 SOFAJRaft 维护人员操作合入主干了。这一步不用参与，代码合并之后，您会收到合并成功的提示。
 
