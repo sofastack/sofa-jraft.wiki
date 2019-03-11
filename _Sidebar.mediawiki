@@ -13,5 +13,5 @@
 ** [[Raft 算法解读 | Raft 算法解读]]
 ** [[分布式一致性: Raft 与 JRaft | 分布式一致性: Raft 与 JRaft]]
 * '''其他''' 
-** [[如何参与 SOFAJRAFT 代码贡献 | 如何参与 SOFAJRAFT 代码贡献]]
+** [[如何参与 SOFAJRaft 代码贡献 | 如何参与 SOFAJRaft 代码贡献]]
 ** [[Github 分支管理策略 | Github 分支管理策略]]
