@@ -51,3 +51,9 @@ Raft 可以解决分布式理论中的 CP，即一致性和分区容忍性，并
 8. Workaround when quorate peers are dead.
 9. Replication pipeline optimistic
 10. Linearizable read,  ReadIndex/LeaseRead.
+
+## 金融级分布式架构 SOFAStack
+
+更多讨论欢迎加入钉钉讨论群：23127468
+
+![](https://gw.alipayobjects.com/zos/rmsportal/fHkPdeCQYyYoKrtoizBk.jpeg)
