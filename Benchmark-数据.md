@@ -7,6 +7,7 @@
 * 2 ~ 8 台 8C docker 容器 作为 client
 * 24 个 raft 复制组，平均每台 server node 上各自有 8 个 leader 负责读写请求，不开启 follower 读
 * 压测目标为 JRaft 中的 RheaKV 模块，只压测 put、get 两个接口，其中 get 是保证线性一致读的，key 和 value 大小均为 16 字节
+* 读比例 10%，写比例 90%
 
 目前的测试场景比较简单，以后会增加更多测试场景
 
