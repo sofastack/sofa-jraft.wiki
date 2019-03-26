@@ -16,7 +16,7 @@
 
 | Client 数量 | Client-Batching | Storage-Type | 读写比例 | Replicator-Pipeline | key 大小 | value 大小 |
 | ---------- | --------------- | ------------ | -------- | ---------- | -------- | ---------- |
-|     8      | **开启**            | MemoryDB     | 9:1      | **开启**  | 16 字节 | 16字节 |
+|     8      | **开启**            | MemoryDB     | 1:9      | **开启**  | 16 字节 | 16字节 |
 
 ## 结果汇总：
 * 8 个 client 一共达到 40w+ ops，p95 RT 在 8ms 以内
@@ -541,7 +541,7 @@ put_benchmark_timer
 
 | Client 数量 | Client-Batching | Storage-Type | 读写比例 | Replicator-Pipeline | key 大小 | value 大小 |
 | ---------- | --------------- | ------------ | -------- | ---------- | -------- | ---------- |
-|     8      | **开启**          | RocksDB     | 9:1      | **开启**  | 16 字节 | 16字节 |
+|     8      | **开启**          | RocksDB     | 1:9      | **开启**  | 16 字节 | 16字节 |
 
 ## 结果汇总
 * 8 个 client 一共达到 25w+ ops, p95 RT 在 20ms 以内
@@ -1067,7 +1067,7 @@ put_benchmark_timer
 
 | Client 数量 | Client-Batching | Storage-Type | 读写比例 | Replicator-Pipeline | key 大小 | value 大小 |
 | ---------- | --------------- | ------------ | -------- | ---------- | -------- | ---------- |
-|     2      | **关闭**         | Memory     | 9:1      | **开启**  | 16 字节 | 16字节 |
+|     2      | **关闭**         | Memory     | 1:9      | **开启**  | 16 字节 | 16字节 |
 
 ## 结果汇总
 * 2 个 client 一共达到 10w+ ops，p95 RT 在 10ms 以内
@@ -1273,7 +1273,7 @@ put_benchmark_timer
 
 | Client 数量 | Client-Batching | Storage-Type | 读写比例 | Replicator-Pipeline | key 大小 | value 大小 |
 | ---------- | --------------- | ------------ | -------- | ---------- | -------- | ---------- |
-|     2      | **关闭**         | Memory     | 9:1      | **关闭**  | 16 字节 | 16字节 |
+|     2      | **关闭**         | Memory     | 1:9      | **关闭**  | 16 字节 | 16字节 |
 
 ## 结果汇总
 * 2 个 client 一共达到 7.5w ops，p95 RT 在 15ms 以内
