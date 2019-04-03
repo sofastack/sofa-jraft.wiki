@@ -1,6 +1,7 @@
 '''Contents'''
 * [[Home | 介绍]]
 * [[核心引擎设计 | 核心引擎设计]]
+* [[Jepsen 验证 | Jepsen 验证]]
 * '''用户指南''' 
 ** [[JRaft 用户指南 | JRaft 用户指南]]
 ** [[JRaft RheaKV 用户指南 | JRaft RheaKV 用户指南]]
