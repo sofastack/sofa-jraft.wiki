@@ -319,7 +319,7 @@ RheaKV 的 raft 入口，从这里开始 raft 流程
 
 
 #### 概述
-PD 模块主要参考 [tikv](https://github.com/tikv/tikv) 的设计理念，尤其是下面会提到的两类 Heartbeat 内容，不过由于目前这部分的应用场景缺失，并没有完全实现自管理自驱动，目前只实现了自动平衡所有节点的分区 leader
+PD 模块主要参考 [tikv](https://github.com/tikv/tikv) 的设计理念，尤其是下面会提到的两类 Heartbeat 内容，不过由于目前这部分的应用场景缺失，并没有完全实现自管理自驱动，目前只实现了自动平衡所有节点的分区 leader 以及自动分裂
 
 #### PlacementDriverClient -> MetadataClient
 MetadataClient 负责从 PD 获取集群元信息以及注册元信息
