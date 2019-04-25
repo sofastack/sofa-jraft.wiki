@@ -988,10 +988,11 @@ NodeOptions 有一个 `raftOptions` 选项，用于设置跟性能和数据可�
 
 #### 8.2.1 状态机实现建议
 1. 优先继承 `StateMachineAdapter` 适配器，而非直接实现 `StateMachine` 接口，适配器提供了绝大部分默认实现。
-2. 尽力优化 `onApply(Iterator)` 方法，避免阻塞，加速状态机 apply 性能。
-3. 推荐实现 snapshot，否则每次重启都将重新重放所有的日志，并且日志不能压缩，长期运行将占用空间。
-4. Snapshot 的 save/load 方法都将阻塞状态机，应该尽力优化，避免阻塞。Snapshot 的保存如果可以做到增强备份更好。
-5. `onSnapshotSave` 需要在保存后调用传入的参数 `closure.run(status)` 告知保存成功或者失败，推荐的实现类似：
+2. 启动状态机前，需要清空状态机数据，因为 jraft 将通过 snapshot 以及 raft log 回放来恢复状态机，如果你的状态机存有旧的数据并且有非幂等操作，那么将出现数据不一致
+3. 尽力优化 `onApply(Iterator)` 方法，避免阻塞，加速状态机 apply 性能。
+4. 推荐实现 snapshot，否则每次重启都将重新重放所有的日志，并且日志不能压缩，长期运行将占用空间。
+5. Snapshot 的 save/load 方法都将阻塞状态机，应该尽力优化，避免阻塞。Snapshot 的保存如果可以做到增强备份更好。
+6. `onSnapshotSave` 需要在保存后调用传入的参数 `closure.run(status)` 告知保存成功或者失败，推荐的实现类似：
 ```java
   @Override
     public void onSnapshotSave(SnapshotWriter writer, Closure done) {
