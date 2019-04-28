@@ -1,3 +1,45 @@
+Table of Contents
+=================
+
+   * [JRaft 用户指南 &amp; API 详解](#jraft-用户指南--api-详解)
+      * [0. 基本概念说明](#0-基本概念说明)
+      * [1. 配置和辅助类](#1-配置和辅助类)
+         * [1.1 地址 Endpoint](#11-地址-endpoint)
+         * [1.2 节点 PeerId](#12-节点-peerid)
+         * [1.3 配置 Configuration](#13-配置-configuration)
+         * [1.4 工具类 JRaftUtils](#14-工具类-jraftutils)
+         * [1.5 回调 Closure 和状态 Status](#15-回调-closure-和状态-status)
+         * [1.6 任务 Task](#16-任务-task)
+      * [2. 服务端](#2-服务端)
+         * [2.1 迭代器 Iterator](#21-迭代器-iterator)
+         * [2.2 状态机 StateMachine](#22-状态机-statemachine)
+         * [2.3 Raft 节点 Node](#23-raft-节点-node)
+         * [2.4 RPC 服务](#24-rpc-服务)
+         * [2.5 框架类 RaftGroupService](#25-框架类-raftgroupservice)
+         * [2.6 Snapshot 服务](#26-snapshot-服务)
+      * [3. 客户端](#3-客户端)
+         * [3.1 路由表 RouteTable](#31-路由表-routetable)
+         * [3.2 CLI 服务](#32-cli-服务)
+         * [3.3 RPC 服务](#33-rpc-服务)
+      * [4. 节点配置变更](#4-节点配置变更)
+      * [5. 线性一致读](#5-线性一致读)
+      * [6. 故障和保证](#6-故障和保证)
+         * [6.1 单个节点故障](#61-单个节点故障)
+         * [6.2 少数节点故障](#62-少数节点故障)
+         * [6.3 多数节点故障](#63-多数节点故障)
+         * [6.4 故障与状态机](#64-故障与状态机)
+         * [6.5 故障与存储](#65-故障与存储)
+      * [7. Metrics 监控](#7-metrics-监控)
+      * [8. 性能优化建议](#8-性能优化建议)
+         * [8.1 Raft 节点性能相关配置](#81-raft-节点性能相关配置)
+         * [8.2 针对应用的建议](#82-针对应用的建议)
+            * [8.2.1 状态机实现建议](#821-状态机实现建议)
+            * [8.2.2 RPC 建议](#822-rpc-建议)
+            * [8.2.3 客户端建议](#823-客户端建议)
+
+Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
+
+
 # JRaft 用户指南 &amp; API 详解
 
 ## 0. 基本概念说明
@@ -170,7 +212,7 @@ while(it.hasNext()){
 ### 2.2 状态机 StateMachine
 
 提交的任务最终将会复制应用到所有 raft 节点上的状态机，状态机通过 `StateMachine` 接口表示，它的主要方法包括：
-* `void onApply(Iterator iter)` 最核心的方法，应用任务列表到状态机，任务将按照提交顺序应用。<strong>请注意，当这个方法返回的时候，我们就认为这一批任务都已经成功应用到状态机上，如果你没有完全应用（比如错误、异常），将会被当做一个 critical 级别的错误，报告给状态机的 </strong><code><strong>onError</strong></code><strong> 方法，错误类型为 </strong><code><strong>ERROR_TYPE_STATE_MACHINE</strong></code><strong> </strong>。关于故障和错误处理参见下面的第四节。
+* `void onApply(Iterator iter)` 最核心的方法，应用任务列表到状态机，任务将按照提交顺序应用。<strong>请注意，当这个方法返回的时候，我们就认为这一批任务都已经成功应用到状态机上，如果你没有完全应用（比如错误、异常），将会被当做一个 critical 级别的错误，报告给状态机的 </strong><code><strong>onError</strong></code><strong> 方法，错误类型为 </strong><code><strong>ERROR_TYPE_STATE_MACHINE</strong></code><strong> </strong>。关于故障和错误处理参见下面的第 6 节。
 * `void onError(RaftException e)`  当 critical 错误发生的时候，会调用此方法，RaftException 包含了 status 等详细的错误信息__；当这个方法被调用后，将不允许新的任务应用到状态机，直到错误被修复并且节点被重启__。因此对于任何在开发阶段发现的错误，都应当及时做修正，如果是 jraft 的问题，请及时报告。
 * `void onLeaderStart(long term)` 当状态机所属的 raft 节点成为 leader 的时候被调用，成为 leader 当前的 term 通过参数传入。
 * `void onLeaderStop(Status status)` 当前状态机所属的 raft 节点失去 leader 资格时调用，`status` 字段描述了详细的原因，比如主动转移 leadership、重新发生选举等。
