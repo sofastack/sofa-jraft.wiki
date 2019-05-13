@@ -7,4 +7,4 @@
 - 随机划分为两组，互通一个中间节点，模拟分区情况
 - 随机划分为不同的 majority 分组
 
-[sofa-jraft-jepsen 项目地址](https://github.com/alipay/sofa-jraft-jepsen)
+[sofa-jraft-jepsen 项目地址](https://github.com/sofastack/sofa-jraft-jepsen)
