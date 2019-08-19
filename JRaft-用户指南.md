@@ -1022,11 +1022,11 @@ NodeOptions 有一个 `raftOptions` 选项，用于设置跟性能和数据可�
     /**
      * 内部 disruptor buffer 大小，如果是写入吞吐量较高的应用，需要适当调高该值，默认 16384
      */
-    private int     disruptorBufferSize     = 16384;
+    private int disruptorBufferSize         = 16384;
     /** 是否启用复制的 pipeline 请求优化，默认打开*/
-    private boolean  replicatorPipeline        = true;
+    private boolean replicatorPipeline      = true;
     /** 在启用 pipeline 请求情况下，最大 in-flight 请求数，默认256*/
-    private int            maxReplicatorInflightMsgs = 256;
+    private int maxReplicatorInflightMsgs   = 256;
     /** 是否启用checksum*/
     private boolean        enableLogEntryChecksum               = false;
     /** ReadIndex 请求级别，默认 ReadOnlySafe，具体含义参见线性一致读章节*/
