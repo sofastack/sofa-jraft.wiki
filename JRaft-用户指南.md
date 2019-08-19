@@ -1048,12 +1048,12 @@ NodeOptions 有一个 `raftOptions` 选项，用于设置跟性能和数据可�
 5. Snapshot 的 save/load 方法都将阻塞状态机，应该尽力优化，避免阻塞。Snapshot 的保存如果可以做到增强备份更好。
 6. `onSnapshotSave` 需要在保存后调用传入的参数 `closure.run(status)` 告知保存成功或者失败，推荐的实现类似：
 ```java
-  @Override
-    public void onSnapshotSave(SnapshotWriter writer, Closure done) {
-       // 同步获取状态机的当前镜像状态 state
-       // 异步保存 state
-       // 保存成功或者失败都通过 done.run(status) 通知到 jraft
-    }
+@Override
+public void onSnapshotSave(SnapshotWriter writer, Closure done) {
+    // 同步获取状态机的当前镜像状态 state
+    // 异步保存 state
+    // 保存成功或者失败都通过 done.run(status) 通知到 jraft
+}
 ```
 
 #### 8.2.2 RPC 建议
@@ -1074,14 +1074,25 @@ NodeOptions 有一个 `raftOptions` 选项，用于设置跟性能和数据可�
 如果基于 SPI 扩展支持适配新 LogEntry 编/解码器，需要下面的步骤:
 
 * 实现 `com.alipay.sofa.jraft.JRaftServiceFactory` 创建服务工厂接口。
-* 修改 META-INF.services 目录 `com.alipay.sofa.jraft.JRaftServiceFactory` 文件指定其 `JRaftServiceFactory` 自定义实现。
+* 添加注解 `@SPI` 到 `LogEntryCodecFactory` 实现类，设置优先级 `priorty` 注解属性。
+```java
+@Documented
+@Retention(RetentionPolicy.RUNTIME)
+@Target({ ElementType.TYPE })
+public @interface SPI {
+
+    String name() default "";
+
+    int priority() default 0;
+}
+```
 * 实现 `com.alipay.sofa.jraft.entity.codec.LogEntryCodecFactory` LogEntry 编/解码工厂接口。
 * `JRaftServiceFactory` 自定义实现指定新的 `LogEntryCodecFactory` 。
 
 
 ## 10. 排查故障工具
 
-当 Linux 平台节点发生进程终止或者需要利用 SIGUSR2 信号节点状态以及 metric 信息，需要执行 `kill -s SIGUSR2 pid` 命令，此时控制台显示节点状态以及 metric 信息，例如：
+当 Linux 平台节点发生进程终止或者利用 SIGUSR2 信号输出节点状态以及 metric 信息，需要执行 `kill -s SIGUSR2 pid` 命令，此时控制台显示节点状态以及 metric 信息，例如：
 ```
 nodeId: <rhea_example--1/127.0.0.1:8181>
 state: STATE_FOLLOWER
