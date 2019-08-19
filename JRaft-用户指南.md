@@ -36,7 +36,8 @@ Table of Contents
             * [8.2.1 状态机实现建议](#821-状态机实现建议)
             * [8.2.2 RPC 建议](#822-rpc-建议)
             * [8.2.3 客户端建议](#823-客户端建议)
-      * [9. 如何扩展](#9-如何扩展)
+      * [9. 如何基于 SPI 扩展](#9-如何基于-spi-扩展)
+      * [10. 排查故障工具](#10-排查故障工具)
 
 Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 
@@ -1068,9 +1069,15 @@ NodeOptions 有一个 `raftOptions` 选项，用于设置跟性能和数据可�
 3. 建议使用线性一致读，将请求散列到集群内的所有节点上，降低 leader 的负荷压力。
 
 
-## 9. 如何扩展
+## 9. 如何基于 SPI 扩展
 
-如果需要扩展支持适配新的数据存储或者 LogEntry 编/解码器，需要下面的步骤:
+如果基于 SPI 扩展支持适配新 LogEntry 编/解码器，需要下面的步骤:
 
-* 实现 `com.alipay.sofa.jraft.storage.Storage` 数据存储接口/`com.alipay.sofa.jraft.entity.codec.LogEntryCodecFactory` LogEntry 编/解码工厂接口。
-* 基于 `com.alipay.sofa.jraft.core.DefaultJRaftServiceFactory` SPI 基础服务工厂创建数据存储接口/LogEntry 编/解码工厂接口实现类实例。
+* 实现 `com.alipay.sofa.jraft.JRaftServiceFactory` 创建服务工厂接口。
+* 修改 META-INF.services 目录 `com.alipay.sofa.jraft.JRaftServiceFactory` 文件指定其 `JRaftServiceFactory` 自定义实现。
+* 实现 `com.alipay.sofa.jraft.entity.codec.LogEntryCodecFactory` LogEntry 编/解码工厂接口。
+* `JRaftServiceFactory` 自定义实现指定新的 `LogEntryCodecFactory` 。
+
+
+## 10. 排查故障工具
+
