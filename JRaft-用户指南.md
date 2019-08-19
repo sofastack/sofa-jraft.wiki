@@ -1081,7 +1081,7 @@ NodeOptions 有一个 `raftOptions` 选项，用于设置跟性能和数据可�
 
 ## 10. 排查故障工具
 
-当 Linux 平台节点发生进程终止或者利用 SIGUSR2 信号节点状态以及 metric 信息，需要执行 `kill -s SIGUSR2 pid` 命令，此时控制台显示节点状态以及 metric 信息，例如：
+当 Linux 平台节点发生进程终止或者需要利用 SIGUSR2 信号节点状态以及 metric 信息，需要执行 `kill -s SIGUSR2 pid` 命令，此时控制台显示节点状态以及 metric 信息，例如：
 ```
 nodeId: <rhea_example--1/127.0.0.1:8181>
 state: STATE_FOLLOWER
