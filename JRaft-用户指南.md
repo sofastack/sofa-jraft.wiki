@@ -1029,6 +1029,7 @@ NodeOptions 有一个 `raftOptions` 选项，用于设置跟性能和数据可�
     private int maxReplicatorInflightMsgs   = 256;
     /** 是否启用 LogEntry checksum*/
     private boolean enableLogEntryChecksum  = false;
+    
     /** ReadIndex 请求级别，默认 ReadOnlySafe，具体含义参见线性一致读章节*/
     private ReadOnlyOption readOnlyOptions  = ReadOnlyOption.ReadOnlySafe;
 ```
