@@ -1128,3 +1128,156 @@ replicatorGroup:
   replicators: []
   failureReplicators: []
 ```
+```
+-- rheakv 19-7-13 15:28:15 ===============================================================
+
+-- rheakv -- Histograms ------------------------------------------------------------------
+rhea-st-batch-write_-1
+             count = 12
+               min = 1
+               max = 10
+              mean = 2.36
+            stddev = 3.22
+            median = 1.00
+              75% <= 1.00
+              95% <= 10.00
+              98% <= 10.00
+              99% <= 10.00
+            99.9% <= 10.00
+send_batching_get_bytes
+             count = 0
+               min = 0
+               max = 0
+              mean = 0.00
+            stddev = 0.00
+            median = 0.00
+              75% <= 0.00
+              95% <= 0.00
+              98% <= 0.00
+              99% <= 0.00
+            99.9% <= 0.00
+send_batching_get_keys
+             count = 0
+               min = 0
+               max = 0
+              mean = 0.00
+            stddev = 0.00
+            median = 0.00
+              75% <= 0.00
+              95% <= 0.00
+              98% <= 0.00
+              99% <= 0.00
+            99.9% <= 0.00
+send_batching_get_only_safe_bytes
+             count = 0
+               min = 0
+               max = 0
+              mean = 0.00
+            stddev = 0.00
+            median = 0.00
+              75% <= 0.00
+              95% <= 0.00
+              98% <= 0.00
+              99% <= 0.00
+            99.9% <= 0.00
+send_batching_get_only_safe_keys
+             count = 0
+               min = 0
+               max = 0
+              mean = 0.00
+            stddev = 0.00
+            median = 0.00
+              75% <= 0.00
+              95% <= 0.00
+              98% <= 0.00
+              99% <= 0.00
+            99.9% <= 0.00
+send_batching_put_bytes
+             count = 0
+               min = 0
+               max = 0
+              mean = 0.00
+            stddev = 0.00
+            median = 0.00
+              75% <= 0.00
+              95% <= 0.00
+              98% <= 0.00
+              99% <= 0.00
+            99.9% <= 0.00
+send_batching_put_keys
+             count = 0
+               min = 0
+               max = 0
+              mean = 0.00
+            stddev = 0.00
+            median = 0.00
+              75% <= 0.00
+              95% <= 0.00
+              98% <= 0.00
+              99% <= 0.00
+            99.9% <= 0.00
+
+-- rheakv -- Meters ----------------------------------------------------------------------
+rhea-st-apply-qps_-1
+             count = 30
+         mean rate = 1.09 events/second
+     1-minute rate = 0.40 events/second
+     5-minute rate = 0.10 events/second
+    15-minute rate = 0.03 events/second
+rhea-st-apply-qps_-1_PUT
+             count = 30
+         mean rate = 1.50 events/second
+     1-minute rate = 3.25 events/second
+     5-minute rate = 3.84 events/second
+    15-minute rate = 3.94 events/second
+
+-- rheakv -- Timers ----------------------------------------------------------------------
+rhea-db-timer_BATCH_PUT
+             count = 2
+         mean rate = 0.10 calls/second
+     1-minute rate = 0.31 calls/second
+     5-minute rate = 0.38 calls/second
+    15-minute rate = 0.39 calls/second
+               min = 0.06 milliseconds
+               max = 2.12 milliseconds
+              mean = 1.09 milliseconds
+            stddev = 1.03 milliseconds
+            median = 2.12 milliseconds
+              75% <= 2.12 milliseconds
+              95% <= 2.12 milliseconds
+              98% <= 2.12 milliseconds
+              99% <= 2.12 milliseconds
+            99.9% <= 2.12 milliseconds
+rhea-db-timer_PUT
+             count = 10
+         mean rate = 0.87 calls/second
+     1-minute rate = 1.84 calls/second
+     5-minute rate = 1.97 calls/second
+    15-minute rate = 1.99 calls/second
+               min = 0.01 milliseconds
+               max = 0.58 milliseconds
+              mean = 0.09 milliseconds
+            stddev = 0.17 milliseconds
+            median = 0.03 milliseconds
+              75% <= 0.04 milliseconds
+              95% <= 0.58 milliseconds
+              98% <= 0.58 milliseconds
+              99% <= 0.58 milliseconds
+            99.9% <= 0.58 milliseconds
+rhea-rpc-request-timer_-1
+             count = 0
+         mean rate = 0.00 calls/second
+     1-minute rate = 0.00 calls/second
+     5-minute rate = 0.00 calls/second
+    15-minute rate = 0.00 calls/second
+               min = 0.00 milliseconds
+               max = 0.00 milliseconds
+              mean = 0.00 milliseconds
+            stddev = 0.00 milliseconds
+            median = 0.00 milliseconds
+              75% <= 0.00 milliseconds
+              95% <= 0.00 milliseconds
+              98% <= 0.00 milliseconds
+              99% <= 0.00 milliseconds
+            99.9% <= 0.00 milliseconds
+```
