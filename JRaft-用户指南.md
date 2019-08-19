@@ -1086,14 +1086,15 @@ public @interface SPI {
     int priority() default 0;
 }
 ```
-* 需要在自己的工程目录添加 `com.alipay.sofa.jraft.JRaftServiceFactory` 指定自定义实现。
+* 需要在自己的工程目录(META-INF.services)添加 `com.alipay.sofa.jraft.JRaftServiceFactory` 指定自定义实现。
 * 实现 `com.alipay.sofa.jraft.entity.codec.LogEntryCodecFactory` LogEntry 编/解码工厂接口。
 * `JRaftServiceFactory` 自定义实现指定新的 `LogEntryCodecFactory` 。
 
 
 ## 10. 排查故障工具
 
-当 Linux 平台节点发生进程终止或者利用 SIGUSR2 信号输出节点状态以及 metric 信息，需要执行 `kill -s SIGUSR2 pid` 命令，此时控制台显示节点状态以及 metric 信息，例如：
+在程序运行时，可以利用 Linux 平台的 SIGUSR2 信号输出节点的状态信息以及 metric 数据，具体执行方式: `kill -s SIGUSR2 pid`
+相关信息会输出到指定目录。
 ```
 nodeId: <rhea_example--1/127.0.0.1:8181>
 state: STATE_FOLLOWER
