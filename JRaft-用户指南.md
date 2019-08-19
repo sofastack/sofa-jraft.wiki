@@ -1081,3 +1081,39 @@ NodeOptions 有一个 `raftOptions` 选项，用于设置跟性能和数据可�
 
 ## 10. 排查故障工具
 
+当 Linux 平台节点发生进程终止或者利用 SIGUSR2 信号节点状态以及 metric 信息，需要执行 `kill -s SIGUSR2 pid` 命令，此时控制台显示节点状态以及 metric 信息，例如：
+```
+nodeId: <rhea_example--1/127.0.0.1:8181>
+state: STATE_FOLLOWER
+term: 16
+conf: ConfigurationEntry [id=LogId [index=59, term=16], conf=127.0.0.1:8181,127.0.0.1:8182,127.0.0.1:8183, oldConf=]
+electionTimer: 
+  RepeatedTimer [timerTask=com.alipay.sofa.jraft.util.RepeatedTimer$1@519d2775, stopped=false, running=true, destroyed=false, invoking=false, timeoutMs=1000]
+voteTimer: 
+  RepeatedTimer [timerTask=null, stopped=true, running=false, destroyed=false, invoking=false, timeoutMs=1000]
+stepDownTimer: 
+  RepeatedTimer [timerTask=null, stopped=true, running=false, destroyed=false, invoking=false, timeoutMs=500]
+snapshotTimer: 
+  RepeatedTimer [timerTask=com.alipay.sofa.jraft.util.RepeatedTimer$1@3a3b5443, stopped=false, running=true, destroyed=false, invoking=false, timeoutMs=3600000]
+logManager: 
+  storage: [1, 136]
+  diskId: LogId [index=136, term=16]
+  appliedId: LogId [index=136, term=16]
+  lastSnapshotId: LogId [index=0, term=0]
+fsmCaller: 
+  StateMachine [Idle]
+ballotBox: 
+  lastCommittedIndex: 136
+  pendingIndex: 0
+  pendingMetaQueueSize: 0
+snapshotExecutor: 
+  lastSnapshotTerm: 0
+  lastSnapshotIndex: 0
+  term: 16
+  savingSnapshot: false
+  loadingSnapshot: false
+  stopped: false
+replicatorGroup: 
+  replicators: []
+  failureReplicators: []
+```
