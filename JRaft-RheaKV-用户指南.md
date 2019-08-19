@@ -172,7 +172,7 @@ CompletableFuture<byte[]> getAndPut(final String key, final byte[] value);
 byte[] bGetAndPut(final byte[] key, final byte[] value);
 byte[] bGetAndPut(final String key, final byte[] value);
 ```
-1. 提供一个原子的 'get 旧值并 put 新值' 的语义,  对于 String 类型的入参，请参考 get 相关说明
+1. 提供一个原子的 'get 旧值并 put 新值' 的语义, 对于 String 类型的入参，请参考 get 相关说明
 
 ### compareAndPut
 ```java
@@ -181,7 +181,7 @@ CompletableFuture<Boolean> compareAndPut(final String key, final byte[] expect, 
 Boolean bCompareAndPut(final byte[] key, final byte[] expect, final byte[] update);
 Boolean bCompareAndPut(final String key, final byte[] expect, final byte[] update);
 ```
-1. 提供一个原子的 'compare 旧值并 put 新值' 的语义,  对于 String 类型的入参，请参考 get 相关说明
+1. 提供一个原子的 'compare 旧值并 put 新值' 的语义, 其中 compare 语义表示 equals 而非 ==。 对于 String 类型的入参，请参考 get 相关说明
 
 ### merge
 ```java
