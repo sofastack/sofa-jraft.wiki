@@ -485,6 +485,14 @@ public interface CliService extends Lifecycle<CliOptions> {
     Status transferLeader(String groupId, Configuration conf, PeerId peer);
     // 触发某个节点的 snapshot
     Status snapshot(String groupId, PeerId peer);
+    // 获取某个节点的 Leader 节点
+    Status getLeader(final String groupId, final Configuration conf, final PeerId leaderId);
+    // 获取某个 replication group 的所有 follower 节点
+    List<PeerId> getPeers(final String groupId, final Configuration conf);
+    // 获取某个 replication group 的所有存活 follower 节点
+    List<PeerId> getAlivePeers(final String groupId, final Configuration conf);
+    // 手动负载均衡
+    Status rebalance(final Set<String> balanceGroupIds, final Configuration conf, final Map<String, PeerId> balancedLeaderIds);
 }
 
 ```
