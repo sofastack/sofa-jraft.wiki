@@ -1086,6 +1086,7 @@ public @interface SPI {
     int priority() default 0;
 }
 ```
+* 需要在自己的工程目录添加 `com.alipay.sofa.jraft.JRaftServiceFactory` 指定自定义实现。
 * 实现 `com.alipay.sofa.jraft.entity.codec.LogEntryCodecFactory` LogEntry 编/解码工厂接口。
 * `JRaftServiceFactory` 自定义实现指定新的 `LogEntryCodecFactory` 。
 
