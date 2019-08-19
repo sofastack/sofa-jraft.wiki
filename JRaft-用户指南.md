@@ -1094,7 +1094,63 @@ public @interface SPI {
 ## 10. 排查故障工具
 
 在程序运行时，可以利用 Linux 平台的 SIGUSR2 信号输出节点的状态信息以及 metric 数据，具体执行方式: `kill -s SIGUSR2 pid`
-相关信息会输出到指定目录。
+相关信息会输出到指定目录，默认在程序工作目录（cwd:  lsof -p $pid | grep cwd）生成 2 个文件：node_describe.log 和 node_describe.log，其中 node_describe.log 存储节点 metric 数据，node_describe.log 存储节点状态信息。
+
+
+<div class="bi-table">
+  <table>
+    <colgroup>
+      <col width="auto" />
+      <col width="auto" />
+      <col width="auto" />
+    </colgroup>
+    <tbody>
+      <tr height="34px">
+        <td rowspan="1" colSpan="1">
+          <div data-type="p">目录变量</div>
+        </td>
+        <td rowspan="1" colSpan="1">
+          <div data-type="p">默认目录</div>
+        </td>
+        <td rowspan="1" colSpan="1">
+          <div data-type="p">文件名称</div>
+        </td>
+        <td rowspan="1" colSpan="1">
+          <div data-type="p">文件描述</div>
+        </td>
+      </tr>
+      <tr height="34px">
+        <td rowspan="1" colSpan="1">
+          <div data-type="p">jraft.signal.node.metrics.dir</div>
+        </td>
+        <td rowspan="1" colSpan="1">
+          <div data-type="p">cwd:  lsof -p $pid | grep cwd</div>
+        </td>
+        <td rowspan="1" colSpan="1">
+          <div data-type="p">node_metrics.log</div>
+        </td>
+        <td rowspan="1" colSpan="1">
+          <div data-type="p">节点 metric 数据</div>
+        </td>
+      </tr>
+     <tr height="34px">
+        <td rowspan="1" colSpan="1">
+          <div data-type="p">jraft.signal.node.describe.dir</div>
+        </td>
+        <td rowspan="1" colSpan="1">
+          <div data-type="p">cwd:  lsof -p $pid | grep cwd</div>
+        </td>
+        <td rowspan="1" colSpan="1">
+          <div data-type="p">node_describe.log</div>
+        </td>
+        <td rowspan="1" colSpan="1">
+          <div data-type="p">节点状态信息</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
 ```
 nodeId: <rhea_example--1/127.0.0.1:8181>
 state: STATE_FOLLOWER
