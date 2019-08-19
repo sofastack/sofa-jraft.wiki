@@ -1026,7 +1026,7 @@ NodeOptions 有一个 `raftOptions` 选项，用于设置跟性能和数据可�
     /** 是否启用复制的 pipeline 请求优化，默认打开*/
     private boolean replicatorPipeline      = true;
     /** 在启用 pipeline 请求情况下，最大 in-flight 请求数，默认256*/
-    private int maxReplicatorInflightMsgs   = 256;
+    private int   maxReplicatorInflightMsgs = 256;
     /** 是否启用 LogEntry checksum*/
     private boolean enableLogEntryChecksum  = false;
     
