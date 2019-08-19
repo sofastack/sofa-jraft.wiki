@@ -1028,9 +1028,9 @@ NodeOptions 有一个 `raftOptions` 选项，用于设置跟性能和数据可�
     /** 在启用 pipeline 请求情况下，最大 in-flight 请求数，默认256*/
     private int maxReplicatorInflightMsgs   = 256;
     /** 是否启用checksum*/
-    private boolean        enableLogEntryChecksum               = false;
+    private boolean enableLogEntryChecksum  = false;
     /** ReadIndex 请求级别，默认 ReadOnlySafe，具体含义参见线性一致读章节*/
-    private ReadOnlyOption readOnlyOptions           = ReadOnlyOption.ReadOnlySafe;
+    private ReadOnlyOption readOnlyOptions  = ReadOnlyOption.ReadOnlySafe;
 ```
 
 对于重度吞吐量的应用，需要适当调整缓冲区大小、批次大小等参数，以实际测试性能为准。
