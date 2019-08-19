@@ -14,6 +14,7 @@ Table of Contents
          * [getSequence &amp; resetSequence](#getsequence--resetsequence)
          * [put](#put)
          * [getAndPut](#getandput)
+         * [compareAndPut](#compareandput)
          * [merge](#merge)
          * [batch put](#batch-put)
          * [putIfAbsent](#putifabsent)
@@ -172,6 +173,15 @@ byte[] bGetAndPut(final byte[] key, final byte[] value);
 byte[] bGetAndPut(final String key, final byte[] value);
 ```
 1. 提供一个原子的 'get 旧值并 put 新值' 的语义,  对于 String 类型的入参，请参考 get 相关说明
+
+### compareAndPut
+```java
+CompletableFuture<Boolean> compareAndPut(final byte[] key, final byte[] expect, final byte[] update);
+CompletableFuture<Boolean> compareAndPut(final String key, final byte[] expect, final byte[] update);
+Boolean bCompareAndPut(final byte[] key, final byte[] expect, final byte[] update);
+Boolean bCompareAndPut(final String key, final byte[] expect, final byte[] update);
+```
+1. 提供一个原子的 'compare 旧值并 put 新值' 的语义,  对于 String 类型的入参，请参考 get 相关说明
 
 ### merge
 ```java
